@@ -34,6 +34,49 @@ const video = defineArrayMember({
   preview: { select: { media: 'poster', title: 'caption' }, prepare: (v) => ({ ...v, title: v.title || 'Video' }) },
 });
 
+const mediaItem = defineArrayMember({
+  type: 'object',
+  name: 'mediaItem',
+  title: 'Image or video',
+  fields: [
+    { name: 'image', type: 'image', title: 'Image', description: 'Any ratio. It is fitted inside its area, never cropped.' },
+    { name: 'video', type: 'file', title: 'Video (MP4, optional)', options: { accept: 'video/mp4' }, description: 'If added, the video plays muted on loop instead of the image. The image is then used as its first frame.' },
+    { name: 'alt', type: 'string', title: 'Short description (for accessibility)' },
+  ],
+  preview: { select: { media: 'image', alt: 'alt', video: 'video.asset.originalFilename' }, prepare: (v) => ({ media: v.media, title: v.video ? `Video: ${v.video}` : v.alt || 'Image' }) },
+});
+
+const LAYOUTS = [
+  { title: '1 item, centred (one screen tall)', value: 'single' },
+  { title: '2 items, equal', value: 'equal' },
+  { title: '2 items, left bigger', value: 'bigLeft' },
+  { title: '2 items, right bigger', value: 'bigRight' },
+];
+
+const galleryRow = defineArrayMember({
+  type: 'object',
+  name: 'galleryRow',
+  title: 'Row',
+  fields: [
+    { name: 'layout', type: 'string', title: 'Layout', initialValue: 'single', options: { list: LAYOUTS, layout: 'radio' }, validation: (r: any) => r.required() },
+    {
+      name: 'items',
+      type: 'array',
+      title: 'Images or videos (in order, left to right)',
+      of: [mediaItem],
+      validation: (r: any) => r.min(1).max(2).custom((items: any[] = [], ctx: any) => {
+        const want = ctx.parent?.layout === 'single' ? 1 : 2;
+        return items.length === want ? true : `This layout needs ${want} item${want > 1 ? 's' : ''}`;
+      }),
+    },
+    { name: 'caption', type: 'string', title: 'Caption (optional)' },
+  ],
+  preview: {
+    select: { layout: 'layout', media: 'items.0.image', caption: 'caption' },
+    prepare: (v: any) => ({ media: v.media, title: LAYOUTS.find((l) => l.value === v.layout)?.title ?? 'Row', subtitle: v.caption }),
+  },
+});
+
 const richText = defineArrayMember({
   type: 'block',
   styles: [
@@ -91,9 +134,24 @@ export const work = defineType({
     defineField({ name: 'year', type: 'string' }),
     defineField({ name: 'url', title: 'Website', type: 'url', description: 'Live link of the project (optional). Shown after Year.' }),
     defineField({ name: 'background', type: 'text', rows: 4, description: '2 to 3 sentences: what it is, the challenge, how you solved it.' }),
-    defineField({ name: 'cover', type: 'image', options: { hotspot: true }, description: 'Any ratio. The list keeps its real shape.', validation: (r) => r.required() }),
-    defineField({ name: 'video', title: 'Hero video (MP4)', type: 'file', options: { accept: 'video/mp4' }, description: 'Optional. Plays muted on loop in place of the cover at the top of the page.' }),
-    defineField({ name: 'gallery', type: 'array', of: [mediaImage, imagePair, video] }),
+    defineField({ name: 'cover', type: 'image', options: { hotspot: true }, description: 'Best at 4:3, e.g. 2400 × 1800 px. Home and More Works show it at 4:3, so keep the important part in the middle.', validation: (r) => r.required() }),
+    defineField({
+      name: 'hero',
+      title: 'Hero (top of the page)',
+      type: 'object',
+      description: 'Image or video next to the project info. Leave empty to use the cover.',
+      fields: [
+        { name: 'image', type: 'image', title: 'Image' },
+        { name: 'video', type: 'file', title: 'Video (MP4, optional)', options: { accept: 'video/mp4' }, description: 'Plays muted on loop. The image above is used as its first frame.' },
+      ],
+    }),
+    defineField({
+      name: 'rows',
+      title: 'Project images',
+      type: 'array',
+      description: 'Each row fills one screen. Drag rows to change the order.',
+      of: [galleryRow],
+    }),
     defineField({ name: 'order', type: 'number', description: 'Lower numbers show first' }),
   ],
   orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],

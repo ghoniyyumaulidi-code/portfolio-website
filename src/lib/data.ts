@@ -1,6 +1,6 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
-import type { Block, CaseStudy, Media, Work } from './types';
+import type { Asset, Block, CaseStudy, GalleryRow, Media, Work } from './types';
 import { sampleCases, sampleWorks } from './sample';
 
 const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID;
@@ -38,6 +38,15 @@ function mapBody(body: any[] = []): Block[] {
   });
 }
 
+// An image, or a video with the image as its first frame.
+function asset(x: any): Asset | undefined {
+  if (!x) return undefined;
+  const pic = img(x.image, 2400);
+  if (x.video) return { kind: 'video', url: x.video, poster: pic?.url, alt: x.alt };
+  if (pic) return { kind: 'image', url: pic.url!, alt: x.alt ?? pic.alt };
+  return undefined;
+}
+
 let casesCache: CaseStudy[] | null = null;
 let worksCache: Work[] | null = null;
 
@@ -60,13 +69,21 @@ export async function getWorks(): Promise<Work[]> {
   if (worksCache) return worksCache;
   if (!client) return (worksCache = sampleWorks);
   const rows = await client.fetch(`*[_type == "work" && defined(slug.current)] | order(order asc, _createdAt desc){
-    ..., "slug": slug.current, "video": video.asset->url, cover${imageFields}, gallery${bodyQuery}
+    ..., "slug": slug.current, cover${imageFields},
+    "hero": hero{ image${imageFields}, "video": video.asset->url },
+    rows[]{ _key, layout, caption, items[]{ alt, image${imageFields}, "video": video.asset->url } }
   }`);
   if (!rows.length) return (worksCache = sampleWorks);
   return (worksCache = rows.map((r: any) => ({
     ...r,
     cover: img(r.cover) ?? { placeholder: 'No cover yet', ratio: 4 / 3 },
-    gallery: mapBody(r.gallery),
+    hero: asset(r.hero),
+    rows: (r.rows ?? []).map((row: any): GalleryRow => ({
+      _key: row._key,
+      layout: row.layout ?? 'single',
+      caption: row.caption,
+      items: (row.items ?? []).map(asset).filter(Boolean) as Asset[],
+    })),
   })));
 }
 

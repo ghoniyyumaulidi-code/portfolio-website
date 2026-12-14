@@ -39,9 +39,18 @@ export type Work = {
   url?: string;
   background?: string;
   cover: Media;
-  /** Muted looping video shown as the hero instead of the cover. */
-  video?: string;
-  /** First frame shown before the video plays. */
-  videoPoster?: string;
-  gallery: Block[];
+  /** Top media next to the info. Image or video; falls back to the cover. */
+  hero?: Asset;
+  /** Detail rows, each one screen tall, in the order they are listed. */
+  rows: GalleryRow[];
 };
+
+/** One image or video. Its own ratio is kept; it is fitted inside its area. */
+export type Asset = { kind: 'image' | 'video'; url: string; poster?: string; alt?: string };
+
+/**
+ * single: one item centred in a screen-tall area
+ * equal: two items, same width
+ * bigLeft / bigRight: two items, the named side wider (60/40)
+ */
+export type GalleryRow = { _key: string; layout: 'single' | 'equal' | 'bigLeft' | 'bigRight'; items: Asset[]; caption?: string };
