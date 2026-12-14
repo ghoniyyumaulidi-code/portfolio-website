@@ -6,17 +6,13 @@ Sebelum CMS disambungkan, website tetap jalan dengan konten contoh (kotak abu-ab
 
 ---
 
-## Langkah 1. Simpan kode ke GitHub (lewat browser)
+## Langkah 1. Simpan kode ke GitHub
 
-1. Buka https://github.com/signup dan buat akun gratis (kalau belum punya).
-2. Buka https://github.com/new
-   - Repository name: `portfolio-website`
-   - Pilih **Private** (atau Public, bebas)
-   - Klik **Create repository**.
-3. Di halaman berikutnya, klik link **uploading an existing file**.
-4. Buka folder `portfolio-website` di Finder, pilih **semua isinya** (Cmd + A), lalu seret ke halaman GitHub.
-   Seret isinya, bukan folder `portfolio-website`-nya sendiri.
-5. Tunggu sampai semua file terunggah, lalu klik **Commit changes**.
+1. Buat akun gratis di https://github.com (kalau belum punya).
+2. Install **GitHub Desktop**: https://desktop.github.com lalu login.
+3. Di GitHub Desktop: **File › Add Local Repository…** lalu pilih folder `portfolio-website` ini.
+   Kalau muncul tulisan "this directory does not appear to be a Git repository", klik **create a repository**, lalu **Create Repository**.
+4. Klik **Publish repository**. Centang **Keep this code private** kalau mau, lalu **Publish**.
 
 ## Langkah 2. Online-kan dengan Vercel
 

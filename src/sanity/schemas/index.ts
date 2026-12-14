@@ -46,7 +46,7 @@ const richText = defineArrayMember({
 
 export const caseStudy = defineType({
   name: 'caseStudy',
-  title: 'Selected Case',
+  title: 'Case Studies',
   type: 'document',
   fields: [
     defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
@@ -60,11 +60,12 @@ export const caseStudy = defineType({
     defineField({ name: 'cover', type: 'image', options: { hotspot: true }, description: 'Best at 16:10 (1600×1000). Other ratios are shown whole.' }),
     defineField({ name: 'metricValue', title: 'Outcome number', type: 'string', description: 'e.g. 15% → 23% (optional)' }),
     defineField({ name: 'metricLabel', title: 'Outcome label', type: 'string', description: 'e.g. Conversion rate' }),
+    defineField({ name: 'result', title: 'Result on hover', type: 'string', description: 'Short line on the cover when the row is hovered, e.g. Conversion 15% to 23%' }),
     defineField({
       name: 'body',
       title: 'Content',
       type: 'array',
-      description: 'Use "Section heading" for each part (Overview, The problem…). They become the jump links on the right.',
+      description: 'Use "Section heading" for each part (Overview, The problem…). They become the jump links at the bottom of the screen.',
       of: [richText, mediaImage, imagePair, video],
     }),
     defineField({ name: 'order', type: 'number', description: 'Lower numbers show first' }),

@@ -1,40 +1,51 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import MediaBox from '../../components/Media.astro';
 import Blocks from '../../components/Blocks.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import TitleRow from '../../components/TitleRow.astro';
+import Cta from '../../components/Cta.astro';
 import { getWorks } from '../../lib/data';
 
 export async function getStaticPaths() {
   const works = await getWorks();
-  return works.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: works[(i + 1) % works.length] } }));
+  return works.map((w, i) => ({ params: { slug: w.slug }, props: { w, more: [1, 2].map((k) => works[(i + k) % works.length]).filter((x) => x.slug !== w.slug) } }));
 }
-const { w, next } = Astro.props;
-const info = [
-  ['Category', w.category],
-  ['Client', w.client],
-  ['Year', w.year],
-  ['Background', w.background],
-].filter(([, v]) => v);
+const { w, more } = Astro.props;
+const info = [['Category', w.category], ['Client', w.client], ['Year', w.year], ['Background', w.background]].filter(([, v]) => v);
+const parts = w.title.split(', ');
+const ph = 'border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #404040';
 ---
 <Layout title={`${w.title} · Ghoniyyu Maulidi`} description={w.background} active="works">
-  <section class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; padding-top: 80px; padding-bottom: 32px">
+  <section style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start; padding: 80px clamp(20px, 4vw, 56px) 32px">
     <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 40px">
-      <h1 class="h-hero"><span class="line"><span>{w.title}</span></span></h1>
-      <dl class="info reveal" style="margin: 0; grid-template-columns: 1fr">
-        {info.map(([l, v]) => <div><dt style="flex-basis: 96px">{l}</dt><dd style="line-height: 1.6">{v}</dd></div>)}
+      <h1 style="margin: 0; font-weight: 400; font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em">
+        {parts.map((p, i) => <span class="line"><span style={i ? 'animation-delay: .12s' : undefined}>{p}</span></span>)}
+      </h1>
+      <dl class="reveal" style="margin: 0; padding: 20px 0; border-top: 1px solid #262626; border-bottom: 1px solid #262626; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.5">
+        {info.map(([l, v]) => <div style="display: flex; gap: 16px"><dt style="flex: 0 0 96px; color: #A3A3A3">{l}</dt><dd style="margin: 0; line-height: 1.6">{v}</dd></div>)}
       </dl>
     </div>
-    <div style="flex: 2 1 640px"><MediaBox media={w.cover} class="grow" /></div>
+    <div class="grow mono" style={`flex: 2 1 640px; aspect-ratio: ${w.cover?.ratio ?? 4 / 3}; overflow: hidden; background: #D4D4D4; ${ph}`}>
+      {w.cover?.url ? <img src={w.cover.url} alt={w.cover.alt ?? w.title} style="width: 100%; height: 100%; object-fit: cover" /> : w.cover?.placeholder}
+    </div>
   </section>
 
-  <section class="wrap" style="display: flex; flex-direction: column; gap: 0; padding-bottom: 140px">
-    {w.gallery.length
-      ? <Blocks blocks={w.gallery} />
-      : <><MediaBox media={{ placeholder: 'Full width image', ratio: 16 / 9 }} class="grow" /><div class="pair" style="margin-top: 32px"><MediaBox media={{ placeholder: 'Image 4:5', ratio: 4 / 5 }} class="grow" /><MediaBox media={{ placeholder: 'Image 4:5', ratio: 4 / 5 }} class="grow" /></div></>}
+  <section aria-label="Project images" style="display: flex; flex-direction: column; gap: 32px; padding: 0 clamp(20px, 4vw, 56px) 140px">
+    {w.gallery.length ? <div><Blocks blocks={w.gallery} /></div> : (
+      <>
+        <div class="grow mono" style={`aspect-ratio: 16/9; background: #BDBDBD; ${ph}`}>Full width image, natural ratio</div>
+        <div class="grow mono" style={`aspect-ratio: 16/9; background: #A3A3A3; ${ph}; color: #0A0A0A`}>MP4, muted autoplay loop</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 32px">
+          <div class="grow mono" style={`flex: 1 1 400px; aspect-ratio: 4/5; background: #D4D4D4; ${ph}`}>Two up 4:5</div>
+          <div class="grow mono" style={`flex: 1 1 400px; aspect-ratio: 4/5; background: #E5E5E5; ${ph}`}>Two up 4:5</div>
+        </div>
+      </>
+    )}
   </section>
 
-  <a href={`/works/${next.slug}`} class="wrap" style="display: block; padding-top: 96px; padding-bottom: 96px; border-top: 1px solid var(--line)">
-    <div class="mono">Next project</div>
-    <div style="margin-top: 16px; font-size: clamp(44px, 6vw, 96px); line-height: 1; letter-spacing: -0.04em">{next.title}</div>
-  </a>
+  <section style="padding: 112px clamp(20px, 4vw, 56px) 140px; border-top: 1px solid #262626">
+    <TitleRow title="More Works" href="/works" italic />
+    <div class="w3">{more.map((m, i) => <WorkCard w={m} ratio="4/3" tint={i ? '#BDBDBD' : '#D4D4D4'} />)}</div>
+  </section>
+  <Cta kind="project" padTop="140px" divider />
 </Layout>

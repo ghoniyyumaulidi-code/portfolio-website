@@ -24,6 +24,8 @@ export type CaseStudy = {
   cover: Media;
   metricValue?: string;
   metricLabel?: string;
+  /** Short result shown on the cover when the row is hovered, e.g. "Conversion 15% to 23%" */
+  result?: string;
   body: Block[];
 };
 

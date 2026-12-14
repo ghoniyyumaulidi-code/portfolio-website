@@ -1,18 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CaseList from '../../components/CaseList.astro';
-import Cta from '../../components/Cta.astro';
+import Tbtn from '../../components/Tbtn.astro';
 import { getCases } from '../../lib/data';
 const cases = await getCases();
 ---
-<Layout title="Selected Case · Ghoniyyu Maulidi" active="case">
-  <section class="wrap" style="padding-top: clamp(72px, 10vw, 150px); padding-bottom: 80px">
-    <h1 class="serif-title" style="font-size: clamp(64px, 10vw, 176px)">
-      <span class="line"><span>Selected Case</span></span>
+<Layout title="Case Studies · Ghoniyyu Maulidi" active="case">
+  <section style="padding: clamp(72px, 10vw, 150px) clamp(20px, 4vw, 56px) 80px">
+    <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(64px, 10vw, 176px); line-height: 0.9; letter-spacing: -0.01em; white-space: nowrap; font-style: italic">
+      <span class="line"><span>Case Studies</span></span>
     </h1>
   </section>
-  <section class="wrap" style="padding-bottom: 140px">
+
+  <section style="padding: 0 clamp(20px, 4vw, 56px) 140px">
     <CaseList cases={cases} />
   </section>
-  <Cta line1="Beyond the office," line2="40+ freelance works." primary={{ label: 'Explore works', href: '/works' }} />
+
+  <section style="padding: 80px clamp(20px, 4vw, 56px) 140px">
+    <h2 class="reveal" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.06; letter-spacing: -0.015em">Beyond the Office,<br />50+ Freelance Works.</h2>
+    <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 40px 0 0 -18px">
+      <Tbtn href="/works" label="Explore Works" />
+      <Tbtn href="/about" label="More About Me" />
+    </div>
+  </section>
 </Layout>

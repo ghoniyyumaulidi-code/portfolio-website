@@ -1,49 +1,43 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import MediaBox from '../../components/Media.astro';
+import WorkCard from '../../components/WorkCard.astro';
 import Cta from '../../components/Cta.astro';
 import { getWorks } from '../../lib/data';
 import { CATEGORIES } from '../../lib/site';
 const works = await getWorks();
+const tints = ['#D4D4D4', '#BDBDBD', '#D4D4D4', '#E5E5E5'];
 ---
 <Layout title="Works · Ghoniyyu Maulidi" active="works">
-  <section class="works-head wrap">
-    <h1 class="serif-title" style="font-size: clamp(64px, 10vw, 176px)"><span class="line"><span>Works</span></span></h1>
-    <div class="chips" role="group" aria-label="Filter by category">
-      {CATEGORIES.map((c, i) => <button type="button" class="chip" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+  <section class="whead" id="whead">
+    <h1 class="wtitle"><span class="line"><span>Works</span></span></h1>
+    <div role="group" aria-label="Filter by category" class="wfilter">
+      {CATEGORIES.map((c, i) => (
+        <button type="button" data-filter={c} class={`tbtn fchip${i === 0 ? ' on' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'}><span class="tl"><span data-t={c}>{c}</span></span></button>
+      ))}
     </div>
   </section>
 
-  <section class="wgrid wrap" data-grid>
-    {works.map((w, i) => (
-      <a href={`/works/${w.slug}`} class={`wcard grow p${(i % 8) + 1}`} data-cat={w.category}>
-        <MediaBox media={w.cover} />
-        <span class="label">{w.title} <span style="color:#d4d4d4">({w.category})</span></span>
-      </a>
-    ))}
+  <section class="wgrid" id="wgrid" style="padding: 48px clamp(20px, 4vw, 56px) 80px">
+    {works.map((w, i) => <WorkCard w={w} cls={`p${(i % 8) + 1}`} tint={tints[i % 4]} />)}
   </section>
 
-  <Cta line1="Have a project" line2="in mind?" secondary={{ label: 'Hire on Upwork', href: 'https://www.upwork.com/freelancers/~0175f4cf8f669b5e0a' }} />
+  <Cta kind="project" />
 </Layout>
 
 <script>
-  // Filter: staggered layout on "All", two equal columns for a single category.
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] .wcard')];
-  const apply = (cat: string) => {
+  // Filter by category. "All" keeps the staggered layout; a single category shows a simple grid.
+  const grid = document.getElementById('wgrid');
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.wfilter button'));
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.card') ?? []);
+  chips.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    chips.forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
     let n = 0;
-    cards.forEach((card) => {
-      const show = cat === 'All' || card.dataset.cat === cat;
-      card.hidden = !show;
-      card.className = card.className.replace(/\b(p\d|q)\b/g, '').trim();
-      if (show) {
-        card.classList.add(cat === 'All' ? `p${(n % 8) + 1}` : 'q');
-        card.classList.remove('in');
-        n++;
-      }
+    cards.forEach((c) => {
+      const show = f === 'All' || c.dataset.cat === f;
+      c.style.display = show ? '' : 'none';
+      c.classList.remove('p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'q');
+      if (show) { c.classList.add(f === 'All' ? 'p' + ((n % 8) + 1) : 'q'); c.classList.add('in'); n++; }
     });
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
-    document.dispatchEvent(new Event('works:filtered'));
-  };
-  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.cat!)));
+  }));
 </script>

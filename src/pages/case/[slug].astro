@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import MediaBox from '../../components/Media.astro';
 import Blocks from '../../components/Blocks.astro';
 import CaseList from '../../components/CaseList.astro';
+import TitleRow from '../../components/TitleRow.astro';
+import Cta from '../../components/Cta.astro';
 import { getCases } from '../../lib/data';
 import type { Block } from '../../lib/types';
 
@@ -10,74 +12,93 @@ export async function getStaticPaths() {
   const cases = await getCases();
   return cases.map((c, i) => ({
     params: { slug: c.slug },
-    props: { c, next: cases[(i + 1) % cases.length], more: [1, 2, 3].map((k) => cases[(i + k) % cases.length]).filter((x) => x.slug !== c.slug) },
+    props: { c, more: [1, 2, 3, 4].map((k) => cases[(i + k) % cases.length]).filter((x) => x.slug !== c.slug) },
   }));
 }
-const { c, next, more } = Astro.props;
+const { c, more } = Astro.props;
 
-// Until real content is written in the CMS, show the case study structure.
-const k = (n: number) => `s${n}`;
-const outline: Block[] = ['Overview', 'The problem', 'My role', 'Process', 'Key decisions', 'Outcome'].flatMap((h, n) => [
-  { _type: 'block', _key: k(n * 2), style: 'h2', children: [{ text: h }] },
-  { _type: 'block', _key: k(n * 2 + 1), style: 'normal', children: [{ text: `[Write the ${h.toLowerCase()} here.]` }] },
-]) as Block[];
-const body = c.body.length ? c.body : outline;
-const headings = body.filter((b: any) => b._type === 'block' && b.style === 'h2').map((b: any) => b.children.map((x: any) => x.text).join(''));
 const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-const info = [
-  ['Role', c.role],
-  ['Year', c.year],
-  ['Platform', c.platform],
-  ['Team', c.team?.length ? c.team.join(', ') : ''],
-].filter(([, v]) => v);
+const text = (b: any) => (b.children ?? []).map((x: any) => x.text).join('');
+
+// Split the CMS body into sections at each H2 heading.
+type Sec = { title: string; blocks: Block[] };
+const sections: Sec[] = [];
+for (const b of c.body as any[]) {
+  if (b._type === 'block' && b.style === 'h2') sections.push({ title: text(b), blocks: [] });
+  else if (sections.length) sections[sections.length - 1].blocks.push(b);
+  else sections.push({ title: 'Overview', blocks: [b] });
+}
+// Until the case is written in the CMS, show the structure with notes.
+const outline = !sections.length;
+const plan = [
+  ['Overview', '[Context in 3 to 4 sentences: the product, the users, and why this project happened.]'],
+  ['The Problem', '[What was broken, for whom, and how you knew: data, complaints, research.]'],
+  ['My Role', '[What you owned, who you worked with, and which decisions were yours.]'],
+  ['Process', '[Research, ideas, testing. Show only the steps that changed the outcome.]'],
+  ['Key Decisions', '[Two or three decisions. For each: the options, what you chose, and why.]'],
+  ['Outcome', '[What you learned and what you would do next.]'],
+];
+const list = outline ? plan.map(([t, p]) => ({ title: t, note: p, blocks: [] as Block[] })) : sections.map((s) => ({ ...s, note: '' }));
+
+const info = [['Role', c.role], ['Year', c.year], ['Platform', c.platform], ['Team', c.team?.length ? c.team.join(', ') : '']].filter(([, v]) => v);
+const half = c.title.split(' ');
+const cut = Math.ceil(half.length / 2);
+const lines = half.length > 4 ? [half.slice(0, cut).join(' '), half.slice(cut).join(' ')] : [c.title];
+const h2s = 'margin: 0 0 16px; font-size: 32px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: #0A0A0A';
+const ph = 'border-radius: 14px; background: #F2F2F2; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 11px; color: #6B6B6B';
 ---
 <Layout title={`${c.title} · Ghoniyyu Maulidi`} description={c.summary} light active="case">
-  <div class="case-grid wrap">
-    <section class="col" style="padding: 80px 0 56px">
-      {c.company && <div class="mono">{c.company}</div>}
-      <h1 class="h-hero" style="margin-top: 20px"><span class="line"><span>{c.title}</span></span></h1>
-      {c.summary && <p class="reveal" style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: var(--muted)">{c.summary}</p>}
+  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr); column-gap: 48px; padding: 0 clamp(20px, 4vw, 56px)">
+    <section style="grid-column: 2; padding: 80px 0 56px">
+      {c.company && <div class="mono" style="font-size: 12px; color: #6B6B6B">{c.company}</div>}
+      <h1 style="margin: 20px 0 0; font-weight: 400; font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em">
+        {lines.map((l, i) => <span class="line"><span style={i ? 'animation-delay: .12s' : undefined}>{l}</span></span>)}
+      </h1>
+      {c.summary && <p class="reveal" style="margin: 28px 0 0; font-size: 20px; line-height: 1.55; color: #555C66">{c.summary}</p>}
       {info.length > 0 && (
-        <dl class="info reveal">{info.map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}</dl>
+        <dl class="reveal" style="margin: 40px 0 0; padding: 20px 0; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px 40px; font-size: 16px; line-height: 1.5">
+          {info.map(([l, v]) => <div style="display: flex; gap: 16px"><dt style="flex: 0 0 80px; color: #6B6B6B">{l}</dt><dd style="margin: 0">{v}</dd></div>)}
+        </dl>
       )}
     </section>
 
-    <div class="full"><MediaBox media={c.cover} ratio={16 / 10} contain class="grow" /></div>
+    <div class="grow" style="grid-column: 1 / -1; width: 100%; max-width: 1240px; justify-self: center; aspect-ratio: 16/9; border-radius: 16px; background: #EFEFEF; display: flex; align-items: center; justify-content: center; overflow: hidden">
+      {c.cover?.url
+        ? <img src={c.cover.url} alt={c.cover.alt ?? c.title} style="width: 100%; height: 100%; object-fit: cover" />
+        : <div class="mono" style="width: 64%; aspect-ratio: 16/10; background: #FFFFFF; border: 1px dashed #BDBDBD; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #6B6B6B">Hero image, reuses the list cover</div>}
+    </div>
 
-    <article class="col article" style="grid-row: 3">
-      <Blocks blocks={body} sectioned />
-      {c.metricValue && <div class="metric reveal"><b>{c.metricValue}</b><span>{c.metricLabel}</span></div>}
+    <article style="grid-column: 2; grid-row: 3; min-width: 0; padding: 80px 0 120px; font-size: 18px; line-height: 1.75; color: #555C66">
+      {list.map((s, n) => (
+        <section id={id(s.title)} style={n === 0 ? 'padding: 0 0 56px' : `padding: ${n === list.length - 1 ? '56px 0 0' : '56px 0'}; border-top: 1px solid #E5E5E5`}>
+          <h2 class="reveal" style={h2s}>{s.title}</h2>
+          {n === list.length - 1 && c.metricValue && (
+            <div class="reveal" style="display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 32px">
+              <div><div style="font-size: 56px; line-height: 1; letter-spacing: -0.02em; color: #0A0A0A">{c.metricValue}</div><div style="margin-top: 8px; font-size: 16px; color: #6B6B6B">{c.metricLabel}</div></div>
+            </div>
+          )}
+          {outline ? (
+            <>
+              <p class="reveal" style="margin: 0">{s.note}</p>
+              {s.title === 'The Problem' && <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px"><div class="grow mono" style={`flex: 1 1 280px; aspect-ratio: 4/3; ${ph}`}>Image, natural ratio</div><div class="grow mono" style={`flex: 1 1 280px; aspect-ratio: 4/3; ${ph}; background: #E9E9E9`}>Image, natural ratio</div></div>}
+              {s.title === 'Process' && <div class="grow mono" style={`margin-top: 32px; aspect-ratio: 16/9; ${ph}; background: #1C1C1C; color: #D4D4D4`}>MP4 loop, muted autoplay</div>}
+              {s.title === 'Key Decisions' && <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px"><div class="grow mono" style={`flex: 1 1 260px; aspect-ratio: 9/16; max-height: 520px; ${ph}`}>Before 9:16</div><div class="grow mono" style={`flex: 1 1 260px; aspect-ratio: 9/16; max-height: 520px; ${ph}; background: #E6E6E6`}>After 9:16</div></div>}
+            </>
+          ) : <Blocks blocks={s.blocks} light />}
+        </section>
+      ))}
     </article>
 
-    {headings.length > 1 && (
-      <aside class="toc" aria-label="On this page">
-        <nav data-toc>{headings.map((h: string) => <a href={`#${id(h)}`}>{h}</a>)}</nav>
-      </aside>
+    {list.length > 1 && (
+      <nav class="jump" aria-label="On this page" style="grid-column: 1 / -1; grid-row: 4">
+        {list.map((s, n) => <a href={`#${id(s.title)}`} class={n === 0 ? 'on' : undefined}>{s.title}</a>)}
+      </nav>
     )}
   </div>
 
-  <section class="dark wrap" style="padding-top: 112px; padding-bottom: 140px">
-    <a href={`/case/${next.slug}`} style="display: block">
-      <div class="mono">Next case</div>
-      <div class="reveal" style="margin-top: 16px; font-size: clamp(44px, 6vw, 96px); line-height: 1; letter-spacing: -0.04em">{next.title}</div>
-    </a>
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin: 120px 0 32px">
-      <div class="mono">More cases</div>
-      <a class="btn" href="/case">View all cases</a>
-    </div>
-    <CaseList cases={more} />
+  <section style="padding: 112px clamp(20px, 4vw, 56px) 140px; background: #0A0A0A; color: #F5F5F5">
+    <TitleRow title="More Cases" href="/case" italic />
+    <CaseList cases={more.slice(0, 3)} />
   </section>
+  <Cta kind="role" padTop="140px" divider />
 </Layout>
-
-<script>
-  // Highlight the section you are reading in the jump links.
-  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc] a')];
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      links.forEach((a) => a.classList.toggle('on', a.hash === '#' + e.target.id));
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  links.forEach((a) => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
-  links[0]?.classList.add('on');
-</script>

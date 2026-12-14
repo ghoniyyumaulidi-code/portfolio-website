@@ -1,0 +1,6 @@
+---
+// Text button: the label rolls up on hover and a soft pill appears behind it.
+interface Props { href: string; label: string; external?: boolean; light?: boolean }
+const { href, label, external = false, light = false } = Astro.props;
+---
+<a href={href} class={`tbtn${light ? ' tbtn-l' : ''}`} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}><span class="tl"><span data-t={label}>{label}</span></span></a>

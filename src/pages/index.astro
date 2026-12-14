@@ -1,38 +1,125 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CaseList from '../components/CaseList.astro';
+import TitleRow from '../components/TitleRow.astro';
 import Cta from '../components/Cta.astro';
-import { getCases } from '../lib/data';
-import { CLIENTS } from '../lib/site';
+import MediaBox from '../components/Media.astro';
+import Geo from '../components/Geo.astro';
+import { getCases, getWorks } from '../lib/data';
+import { TEAMS, HOW_I_WORK } from '../lib/site';
+
 const cases = (await getCases()).slice(0, 4);
+const works = (await getWorks()).slice(0, 2);
+// Covers used by the falling tiles in the hero (real images when the CMS has them).
+const trail = [...(await getWorks()), ...(await getCases())].slice(0, 10).map((x) => ({
+  src: x.cover?.url ?? '',
+  label: x.title.replace(/[\[\]]/g, '').split(',')[0],
+  ratio: x.cover?.ratio ?? 4 / 3,
+}));
 ---
 <Layout>
-  <section class="wrap" style="padding-top: clamp(72px, 11vw, 160px); padding-bottom: 112px">
-    <h1 class="h-hero">
-      <span class="line"><span>A versatile designer with 9+ years,</span></span>
-      <span class="line"><span style="animation-delay: .12s">turning complex systems into</span></span>
-      <span class="line"><span style="animation-delay: .24s">experiences that feel simple and human.</span></span>
-    </h1>
-    <div class="btns reveal" style="margin-top: 56px">
-      <a class="btn btn-primary" href="#cases">Explore my work</a>
-      <a class="btn" href="/about">More about me</a>
+  <section id="hero" style="position: relative; overflow: hidden; margin-top: -77px; padding: clamp(180px, 17vw, 260px) clamp(20px, 4vw, 56px) clamp(140px, 13vw, 200px)">
+    <div id="trail" aria-hidden="true" data-pool={JSON.stringify(trail)} style="position: absolute; inset: 0; z-index: 0; pointer-events: none"></div>
+    <div style="position: relative; z-index: 1; pointer-events: none">
+      <h1 style="margin: 0; font-weight: 400; font-size: clamp(32px, 4.4vw, 84px); line-height: 1.06; letter-spacing: -0.015em">
+        <span class="line"><span>9+ Years of Shaping Digital Products</span></span>
+        <span class="line"><span style="animation-delay: .12s">from First Ideas to Business Results.</span></span>
+      </h1>
+      <p class="reveal" style="margin: 32px 0 0; max-width: 900px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.55; color: #A3A3A3">Experience across insurance, SaaS, OTT and marketplaces, launching products from the ground up and improving established platforms, each with its own business model and user needs.</p>
     </div>
   </section>
 
-  <section id="cases" class="wrap" style="padding-top: 112px; padding-bottom: 112px; border-top: 1px solid var(--line)">
-    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 48px">
-      <h2 class="serif-title reveal" style="font-size: clamp(48px, 5.4vw, 84px); line-height: 1">Selected Case</h2>
-      <a class="btn" href="/case">View all cases</a>
+  <section class="teams" style="padding: 40px clamp(20px, 4vw, 56px) 80px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 48px">
+      <div class="mono reveal" style="font-size: 12px; color: #A3A3A3">Teams I've worked with</div>
     </div>
+    <div class="tgrid">
+      {TEAMS.map((t) => (
+        <div class="tcard reveal" style={`--c1: ${t.c1}; --c2: ${t.c2}`}>
+          <span class="liq" aria-hidden="true"><i></i><i></i></span>
+          <div>
+            {t.logo ? <img src={t.logo} alt={t.name} style="height: 36px; width: auto" /> : <div class="tmark mono">{t.short}</div>}
+            <div class="tname">{t.name}</div>
+          </div>
+          <div><div style="font-size: 16px; line-height: 1.4; color: #f5f5f5">{t.role}</div><div class="mono" style="margin-top: 10px; font-size: 12px; color: #737373">{t.year}</div></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="cases" style="padding: 80px clamp(20px, 4vw, 56px)">
+    <TitleRow title="Case Studies" href="/case" />
     <CaseList cases={cases} />
   </section>
 
-  <section class="wrap" style="padding-top: 72px; padding-bottom: 72px; border-top: 1px solid var(--line)">
-    <div class="mono" style="margin-bottom: 32px">Worked with</div>
-    <div class="clients reveal">
-      {CLIENTS.map((c) => <div>{c.logo ? <img src={c.logo} alt={c.name} /> : c.name}</div>)}
+  <section style="padding: 80px clamp(20px, 4vw, 56px)">
+    <TitleRow title="Works" href="/works" />
+    <div class="w3">
+      {works.map((w, i) => (
+        <a href={`/works/${w.slug}`} class="wlink">
+          <div class="card grow r43"><MediaBox media={w.cover} ratio="4/3" tint={i % 2 ? '#BDBDBD' : '#D4D4D4'} style="width: 100%; height: 100%" /></div>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 20px"><span style="font-size: 20px; line-height: 1.3">{w.title}</span><span class="mono" style="font-size: 12px; color: #A3A3A3">{w.category}</span></div>
+        </a>
+      ))}
     </div>
   </section>
 
-  <Cta line1="Let's build something" line2="with soul." secondary={{ label: 'See all works', href: '/works' }} socials />
+  <section style="padding: 80px clamp(20px, 4vw, 56px)">
+    <TitleRow title="How I Work" />
+    <div class="hw">
+      {HOW_I_WORK.map((h) => (
+        <div class="reveal">
+          <div class="geo"><Geo art={h.art} /></div>
+          <h3 style="margin: 32px 0 0; font-weight: 400; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -0.01em">{h.title}</h3>
+          <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #A3A3A3; max-width: 520px">{h.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Cta kind="role" />
 </Layout>
+
+<script>
+  // Gravity trail: thumbnails drop from the cursor, flung with its speed, then fall out of the hero.
+  const hero = document.getElementById('hero');
+  const layer = document.getElementById('trail');
+  const ok = hero && layer && !matchMedia('(prefers-reduced-motion: reduce)').matches && !matchMedia('(hover: none)').matches;
+  if (ok) {
+    const tints = ['#D4D4D4', '#BDBDBD', '#E5E5E5'];
+    const pool: { src: string; label: string; ratio: number }[] = JSON.parse(layer!.dataset.pool || '[]');
+    const tiles: { el: HTMLElement; x: number; y: number; vx: number; vy: number; r: number; vr: number }[] = [];
+    let last: { x: number; y: number } | null = null, lastSpawn: { x: number; y: number } | null = null, k = 0, raf = 0;
+    const step = () => {
+      const h = hero!.clientHeight;
+      for (let i = tiles.length - 1; i >= 0; i--) {
+        const t = tiles[i];
+        t.vy += 0.55; t.x += t.vx; t.y += t.vy; t.vx *= 0.99; t.r += t.vr;
+        t.el.style.transform = `translate(${t.x}px,${t.y}px) translate(-50%,-50%) rotate(${t.r}deg)`;
+        if (t.y - 200 > h) { t.el.remove(); tiles.splice(i, 1); }
+      }
+      raf = tiles.length ? requestAnimationFrame(step) : 0;
+    };
+    hero!.addEventListener('mousemove', (e) => {
+      if (!pool.length) return;
+      const r = hero!.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const vx = last ? x - last.x : 0, vy = last ? y - last.y : 0;
+      last = { x, y };
+      if (lastSpawn && Math.hypot(x - lastSpawn.x, y - lastSpawn.y) < 90) return;
+      lastSpawn = { x, y };
+      if (tiles.length > 22) tiles.shift()!.el.remove();
+      const p = pool[k % pool.length];
+      const el = document.createElement('div');
+      el.className = 'drop mono';
+      el.style.width = 110 + Math.random() * 70 + 'px';
+      el.style.aspectRatio = String(p.ratio);
+      el.style.background = tints[k % tints.length];
+      if (p.src) { el.style.backgroundImage = `url(${p.src})`; el.style.backgroundSize = 'cover'; } else el.textContent = p.label;
+      k++;
+      layer!.appendChild(el);
+      tiles.push({ el, x, y, vx: vx * 0.6, vy: vy * 0.6 - 2, r: (Math.random() - 0.5) * 16, vr: (Math.random() - 0.5) * 2.4 });
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+  }
+</script>

@@ -1,102 +1,171 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Cta from '../components/Cta.astro';
-import { FREELANCE } from '../lib/site';
+import {
+  PLATFORMS, CLIENT_LABEL, CLIENTS_ROW_1, CLIENTS_ROW_2, LOVE_TEXT, LOVE_PIECES,
+  TESTIMONIALS, EXPERIENCE, EDUCATION, RECOGNITION, ABOUT_MEDIA,
+} from '../lib/site';
 
-const jobs = [
-  { company: 'PT Lippo Life Assurance (Vida)', period: 'Mar 2022 to Present', dur: '4 yrs 9 mos', roles: [{ title: 'UI/UX Manager', period: '', bullets: [
-    'Revamped the digital insurance purchasing journey, from product discovery to checkout, raising the conversion rate from 15% to 23%.',
-    'Rebuilt the back-office platform for Operations teams, redesigning its UI components and workflows to cut claim review time by 75%.',
-    'Designed Vida Essential, the first wellness insurance launched through a digital marketing approach, giving customers access to 120+ brands and 300+ clinics across Indonesia.',
-    'Designed new Vida app features from scratch, including hospital appointments, Advance Premium payments, AI-powered services, and multi-account family insurance, and created the brand mascots The Clover and Mbak Vida.',
-    'Designed a sales ecosystem platform that integrates data and workflows for distribution teams and a B2B insurance platform for employee benefits.',
-    "Led a team of 2 designers by adapting to each person's strengths and working style, building ownership through trust and autonomy." ] }] },
-  { company: 'Onigiri Design Studio', period: 'Apr 2024 to Jul 2024', dur: '4 mos', roles: [{ title: 'Senior Design Manager', period: '', bullets: [
-    'Managed UI/UX design projects, overseeing timelines, task coordination, and delivery across multiple projects.',
-    'Delivered e-commerce websites from brief to launch, coordinating clients and internal teams and supporting development in Webflow.',
-    'Designed brand logos and visual identities for client pitches and branding initiatives.' ] }] },
-  { company: 'Mola', period: 'Apr 2018 to Mar 2022', dur: '4 yrs', roles: [
-    { title: 'Section Head UX Designer', period: 'Mar 2020 to Mar 2022', bullets: [
-      'Led a team of 3 UX Designers, overseeing design execution, quality standards, and consistency across product initiatives.',
-      "Drove UX readiness for Mola's international expansion across the UK, Italy, Malaysia, and Singapore, ensuring product experiences aligned with regional requirements.",
-      'Aligned UX deliverables with product direction and business objectives across cross-functional teams.' ] },
-    { title: 'Senior UX Designer', period: 'Jan 2019 to Mar 2020', bullets: [
-      'Designed and launched three key product features: Live Menu, Explore Menu, and Mola Radio, across app, web, and Smart TV platforms.',
-      'Redesigned the Video Manager System, reducing video management workflow time from 8 to 10 minutes to just 3 minutes per video.',
-      'Designed and delivered 5+ campaign microsites in collaboration with Business and Growth teams to support marketing initiatives.' ] },
-    { title: 'UI/UX Designer', period: 'Apr 2018 to Jan 2019', bullets: [
-      'Translated product requirements into user flows, wireframes, and UI designs, working with UX Designers and Product Owners to deliver user-centered experiences.' ] } ] },
-  { company: 'Kitani Studio', period: 'Jun 2020 to Mar 2026', dur: '5 yrs 10 mos', roles: [
-    { title: 'Design Consultant', period: 'Jul 2023 to Mar 2026', bullets: [
-      'Expanded Kitani Studio into client design services, delivering 10+ projects across fintech, agribusiness, wellness, and networking.',
-      'Led client engagements from briefing to timeline, budget, and final delivery, keeping visual consistency across projects.' ] },
-    { title: 'Co-Founder & Designer', period: 'Jun 2020 to Jun 2023', bullets: [
-      'Led end-to-end product development, from ideation and UI/UX design to branding and product launches, building a portfolio of 20+ digital products with over 2,500 items sold on UI8.' ] } ] },
-  { company: 'Moselo', period: 'Nov 2017 to Feb 2018', dur: '4 mos', roles: [{ title: 'UI/UX Designer', period: '', bullets: [
-    'Designed UI and layouts for new app and web features, and created social media visuals and article headers to support marketing.' ] }] },
-  { company: 'Olride', period: 'Aug 2016 to Jul 2017', dur: '1 yr', roles: [{ title: 'Digital Designer', period: '', bullets: [
-    'Designed UI and layouts for new app and web features, and created social media visuals, article headers, and photo edits for marketing.' ] }] },
-  { company: 'Earlier experience', period: '2015 to 2021', dur: '', roles: [
-    { title: 'Riliv, UX Designer, part time', period: 'Oct 2020 to Jan 2021', bullets: [] },
-    { title: 'Flipbox, Graphic Designer Intern', period: 'Sep 2015 to Dec 2015', bullets: [] } ] },
-];
-const education = [
-  { n: 'Universitas Trisakti', d: "Bachelor's Degree (S1), Visual Communication Design", y: '2017 to 2018' },
-  { n: 'Universitas Brawijaya', d: 'Diploma (D3), Visual Communication Design', y: '2013 to 2016' },
-];
-const recognition = [
-  { n: 'UI/UX Judge, INSPACE', d: 'Evaluated finalist product prototypes and presentations.', y: '2026' },
-  { n: 'Judge, harisenin.com', d: 'Evaluated final presentations of the UI/UX Design & Product Management Bootcamp.', y: '2024' },
-];
+const h2 = "margin: 0; font-family: 'Instrument Serif', serif; font-style: normal; font-weight: 400; font-size: clamp(48px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.02em";
+// *word* turns white
+const rich = (s: string) => s.replace(/\*(.+?)\*/g, '<span style="color: #F5F5F5">$1</span>');
+const Chip = (c: { name: string; logo: string }) => c;
+const row1 = [...CLIENTS_ROW_1, ...CLIENTS_ROW_1].map(Chip);
+const row2 = [...CLIENTS_ROW_2, ...CLIENTS_ROW_2].map(Chip);
+const year = 'font-size: 12px; color: #737373';
 ---
 <Layout title="About · Ghoniyyu Maulidi" active="about">
-  <section class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px 80px; align-items: flex-end; padding-top: clamp(72px, 11vw, 160px); padding-bottom: 112px">
-    <div style="flex: 2 1 560px">
-      <h1 class="h-hero">
-        <span class="line"><span>I try to truly feel</span></span>
-        <span class="line"><span style="animation-delay: .12s">what I design.</span></span>
+  <section class="ahero" style="padding: clamp(96px, 9vw, 136px) clamp(20px, 4vw, 56px) 80px">
+    <div class="ahero-text">
+      <h1 style="margin: 0; font-weight: 400; font-size: clamp(40px, 4.8vw, 88px); line-height: 1.04; letter-spacing: -0.015em">
+        <span class="line"><span>Hi, I'm Ghoniyyu,</span></span>
+        <span class="line"><span style="animation-delay: .12s">a Product &amp; Brand Designer.</span></span>
       </h1>
-      <p class="reveal muted" style="margin: 40px 0 0; max-width: 820px; font-size: 18px; line-height: 1.7">I'm a versatile UI/UX designer with 9+ years of experience turning complex systems into experiences that feel simple and human, from insurance systems connected to hospitals and TPAs across Indonesia to an OTT streaming CMS and new features across desktop, mobile, and TV.</p>
-      <div class="freelance reveal">
-        <div class="mono" style="margin-bottom: 8px">Freelance &amp; community</div>
-        {FREELANCE.map((s) => <a href={s.url} target="_blank" rel="noopener"><span>{s.name}</span><span class="muted">{s.meta}</span></a>)}
-      </div>
+      <p class="reveal" style="margin: 32px 0 0; max-width: 720px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: #A3A3A3">For 9+ years I've shaped digital products across insurance, SaaS, OTT and marketplaces. I help brands and startups turn ideas into products and brands that are ready to launch.</p>
     </div>
-    <div class="media grow" style="flex: 1 1 300px; max-width: 420px; aspect-ratio: 4 / 5">
-      {/* Replace with your video collage: put about.mp4 in /public and remove the placeholder below */}
-      <div class="ph mono" style="height: 100%">Video collage, MP4 loop 4:5</div>
+    <div class="abento">
+      <div class="ab ab-portrait zoom mono">
+        {ABOUT_MEDIA.portrait ? <img src={ABOUT_MEDIA.portrait} alt="Ghoniyyu Maulidi" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" /> : 'Portrait photo'}
+      </div>
+      <div class="ab ab-meet zoom mono">
+        {ABOUT_MEDIA.meetVideo
+          ? <video src={ABOUT_MEDIA.meetVideo} poster={ABOUT_MEDIA.meetPoster || undefined} autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+          : <span>Google Meet clip, MP4 loop, muted</span>}
+        <span class="meet-name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>Ghoniyyu Maulidi</span>
+        <span class="meet-rec"><i></i>Live</span>
+      </div>
+      <div class="ab ab-zoom zoom mono">
+        {ABOUT_MEDIA.zoom ? <img src={ABOUT_MEDIA.zoom} alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" /> : 'Zoom thumbnail'}
+      </div>
+      <div class="ab ab-clock zoom"><span class="mono" style="font-size: 11px; color: #737373">Jakarta</span><span id="jkt" style="font-size: 28px; letter-spacing: -0.01em; color: #F5F5F5">--:--</span></div>
     </div>
   </section>
 
-  <section class="about-row" style="border-top: 1px solid var(--line)">
-    <div class="h"><h2 class="serif-title">Experience</h2></div>
-    <div class="c">
-      {jobs.map((j) => (
-        <div class="job reveal">
-          <div class="when"><div>{j.period}</div><div>{j.dur}</div></div>
-          <div class="what">
-            <div class="co">{j.company}</div>
-            {j.roles.map((r) => (
-              <div>
-                <div>{r.title} <span class="muted">{r.period}</span></div>
-                {r.bullets.length > 0 && <ul>{r.bullets.map((b) => <li>{b}</li>)}</ul>}
-              </div>
-            ))}
-          </div>
-        </div>
+  <section style="padding: 80px clamp(20px, 4vw, 56px)">
+    <div class="mono reveal" style="font-size: 12px; color: #A3A3A3; margin-bottom: 24px">Around the web</div>
+    <div class="tgrid pgrid cnt">
+      {PLATFORMS.map((p) => (
+        <a href={p.url || '#'} target={p.url ? '_blank' : undefined} rel="noopener" class="tcard pc reveal" style={`--c1: ${p.c1}; --c2: ${p.c2}`}>
+          <span class="liq" aria-hidden="true"><i></i><i></i></span>
+          <div style="display: flex; align-items: center; gap: 12px"><div class="tmark mono">{p.short}</div><div class="tname" style="margin: 0">{p.name}</div></div>
+          <div style="font-size: 16px; line-height: 1.4; color: #f5f5f5; text-align: right"><span><span class="count" data-to={p.value}>{p.value}</span>{p.suffix}</span> {p.label}</div>
+        </a>
       ))}
     </div>
   </section>
 
-  <section class="about-row" style="padding-top: 56px">
-    <div class="h"><h2 class="serif-title">Education</h2></div>
-    <div class="c">{education.map((e) => <div class="simple reveal"><div><div class="n">{e.n}</div><div class="muted" style="margin-top: 4px">{e.d}</div></div><div class="muted">{e.y}</div></div>)}</div>
+  <section style="padding: 80px 0">
+    <div class="mono reveal" style="text-align: center; font-size: 12px; color: #A3A3A3; margin-bottom: 40px">{CLIENT_LABEL}</div>
+    <div class="cmarq reveal">
+      <div class="crow2">{row1.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} style="height: 28px; width: auto" /> : c.name}</div>)}</div>
+      <div class="crow2 rev">{row2.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} style="height: 28px; width: auto" /> : c.name}</div>)}</div>
+      <span class="medge l" aria-hidden="true"></span><span class="medge r" aria-hidden="true"></span>
+    </div>
   </section>
 
-  <section class="about-row" style="padding-top: 56px; padding-bottom: 112px">
-    <div class="h"><h2 class="serif-title">Recognition</h2></div>
-    <div class="c">{recognition.map((e) => <div class="simple reveal"><div><div class="n">{e.n}</div><div class="muted" style="margin-top: 4px">{e.d}</div></div><div class="muted">{e.y}</div></div>)}</div>
+  <section style="padding: 80px clamp(20px, 4vw, 56px); overflow-x: clip">
+    <div class="lovewrap">
+      <div>
+        <h2 class="reveal" style={h2}>Things I Love</h2>
+        <div style="margin-top: 32px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: #A3A3A3">
+          {LOVE_TEXT.map((t, i) => <p class="reveal" style={`margin: ${i ? '16px 0 0' : '0'}`} set:html={rich(t)} />)}
+        </div>
+      </div>
+      <div class="collage reveal">
+        {LOVE_PIECES.map((p) => (
+          <div class={`lv ${p.width < 25 && p.height < 20 ? 'lvs' : 'lvp'} mono`} style={`left: ${p.left}%; top: ${p.top}%; width: ${p.width}%; height: ${p.height}%; --r: ${p.r}deg${p.src ? '; border: 0; background: none' : ''}`}>
+            {p.src ? <img src={p.src} alt="" style="width: 100%; height: 100%; object-fit: contain" /> : p.label}
+          </div>
+        ))}
+      </div>
+    </div>
   </section>
 
-  <Cta line1="Let's build something" line2="with soul." secondary={{ label: 'See all works', href: '/works' }} />
+  <section style="padding: 80px clamp(20px, 4vw, 56px)">
+    <div class="kw">
+      <div>
+        <h2 class="reveal" style={h2}>Kind Words</h2>
+        <div class="reveal" style="display: flex; gap: 4px; margin: 32px 0 0 -18px">
+          <button type="button" id="qprev" class="tbtn"><span class="tl"><span data-t="Previous">Previous</span></span></button>
+          <button type="button" id="qnext" class="tbtn"><span class="tl"><span data-t="Next">Next</span></span></button>
+        </div>
+        <div aria-hidden="true" style="margin-top: 24px; height: 2px; max-width: 200px; background: #262626; overflow: hidden"><div class="qbar" id="qbar"></div></div>
+      </div>
+      <div class="qstage reveal" id="qstage">
+        {TESTIMONIALS.map((q, i) => (
+          <figure class={`qslide${i === 0 ? ' on' : ''}`}>
+            <blockquote>“{q.quote}”</blockquote>
+            <figcaption>
+              {q.photo ? <img src={q.photo} alt="" style="width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none" /> : <span style="width: 44px; height: 44px; border-radius: 50%; background: #262626; flex: none"></span>}
+              <span>{q.name}<br /><i>{q.role}</i></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 80px clamp(20px, 4vw, 56px)">
+    <h2 class="reveal" style={`${h2}; margin-bottom: 48px`}>Where I've Been</h2>
+    <div class="bgrid">
+      <div>
+        <div class="btitle mono reveal">Experience</div>
+        {EXPERIENCE.map(([a, b, y]) => <div class="brow reveal"><div><b>{a}</b><i>{b}</i></div><span class="mono" style={year}>{y}</span></div>)}
+        <div style="border-top: 1px solid #262626"></div>
+      </div>
+      <div>
+        <div class="btitle mono reveal">Education</div>
+        {EDUCATION.map(([a, b, y]) => <div class="brow reveal"><div><b>{a}</b><i>{b}</i></div><span class="mono" style={year}>{y}</span></div>)}
+        <div style="border-top: 1px solid #262626"></div>
+        <div class="btitle mono reveal" style="margin-top: 56px">Recognition</div>
+        {RECOGNITION.map(([a, b, y]) => <div class="brow reveal"><div><b>{a}</b><i>{b}</i></div><span class="mono" style={year}>{y}</span></div>)}
+        <div style="border-top: 1px solid #262626"></div>
+      </div>
+    </div>
+  </section>
+
+  <Cta kind="role" />
 </Layout>
+
+<script>
+  // Jakarta clock, updated every 30 seconds.
+  const jkt = document.getElementById('jkt');
+  if (jkt) {
+    const set = () => { jkt.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }); };
+    set(); setInterval(set, 30000);
+  }
+
+  // Kind Words: one review at a time, moves on every 8 s, pauses on hover.
+  const stage = document.getElementById('qstage');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('#qstage .qslide'));
+  const bar = document.getElementById('qbar');
+  if (stage && slides.length) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let i = 0, left = 8000, started = 0, hover = false, qt = 0;
+    const tick = () => {
+      clearTimeout(qt);
+      if (still || hover) return;
+      started = Date.now();
+      qt = window.setTimeout(() => show(i + 1, 1), left);
+    };
+    const show = (k: number, dir: number) => {
+      const prev = slides[i];
+      i = (k + slides.length) % slides.length;
+      slides.forEach((el) => el.classList.toggle('back', dir < 0));
+      if (prev !== slides[i]) { prev.classList.remove('on'); prev.classList.add('out'); setTimeout(() => prev.classList.remove('out'), 700); }
+      slides[i].classList.remove('out'); slides[i].classList.add('on');
+      if (bar && !still) { bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run'); }
+      left = 8000; tick();
+    };
+    stage.addEventListener('mouseenter', () => { hover = true; clearTimeout(qt); left -= Date.now() - started; });
+    stage.addEventListener('mouseleave', () => { hover = false; tick(); });
+    stage.addEventListener('mousemove', (e) => {
+      const el = slides[i], r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', e.clientX - r.left + 'px');
+      el.style.setProperty('--my', e.clientY - r.top + 'px');
+    });
+    document.getElementById('qprev')?.addEventListener('click', () => show(i - 1, -1));
+    document.getElementById('qnext')?.addEventListener('click', () => show(i + 1, 1));
+    show(0, 1);
+  }
+</script>

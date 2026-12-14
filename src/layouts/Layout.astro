@@ -1,19 +1,19 @@
 ---
 import '../styles/global.css';
-import { RESUME_URL, EMAIL, FOOTER_SOCIALS } from '../lib/site';
+import { RESUME_URL, LINKEDIN, INSTAGRAM } from '../lib/site';
 
-interface Props {
-  title?: string;
-  description?: string;
-  light?: boolean;
-  active?: 'case' | 'works' | 'about';
-}
+interface Props { title?: string; description?: string; active?: 'about' | 'case' | 'works' | ''; light?: boolean }
 const {
-  title = 'Ghoniyyu Maulidi, UI/UX Designer',
-  description = 'A versatile designer with 9+ years, turning complex systems into experiences that feel simple and human.',
+  title = 'Ghoniyyu Maulidi · Product & Brand Designer',
+  description = '9+ years of shaping digital products from first ideas to business results.',
+  active = '',
   light = false,
-  active,
 } = Astro.props;
+const links = [
+  { key: 'about', label: 'About', href: '/about' },
+  { key: 'case', label: 'Case Studies', href: '/case' },
+  { key: 'works', label: 'Works', href: '/works' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -24,61 +24,95 @@ const {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   </head>
-  <body class={light ? 'light' : ''} id="top">
-    <header class="site-header">
-      <a href="/" class="logo">Ghoniyyu Maulidi</a>
-      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-      </button>
-      <nav class="nav" aria-label="Main" data-nav>
-        <a href="/case" aria-current={active === 'case' ? 'page' : undefined}>Selected Case</a>
-        <a href="/works" aria-current={active === 'works' ? 'page' : undefined}>Works</a>
-        <a href="/about" aria-current={active === 'about' ? 'page' : undefined}>About</a>
-        <a href={RESUME_URL} target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href={`mailto:${EMAIL}`}>Let's talk</a>
-      </nav>
-    </header>
+  <body class={light ? 'light' : ''}>
+    <div id="top">
+      <div class={`navwrap ${light ? 'thm-light' : 'thm-dark'}`}>
+        <header class="nav">
+          <a href="/" class="logo">Ghoniyyu Maulidi</a>
+          <nav aria-label="Main" class="links">
+            {links.map((l) => <a href={l.href} class={active === l.key ? 'on' : undefined} aria-current={active === l.key ? 'page' : undefined}>{l.label}</a>)}
+          </nav>
+          <div class="end">
+            <a href={RESUME_URL} target="_blank" rel="noopener" class="hbg"><span>Resume</span></a>
+            <details class="mnav">
+              <summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h16"></path></svg></summary>
+              <div class="mpanel">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+            </details>
+          </div>
+        </header>
+      </div>
 
-    <main><slot /></main>
+      <slot />
 
-    <footer class="site-footer">
-      <span>© {new Date().getFullYear()} Ghoniyyu Maulidi · Jakarta, Indonesia</span>
-      <nav aria-label="Social" class="footer-social">
-        {FOOTER_SOCIALS.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}
-      </nav>
-    </footer>
-
-    <a href="#top" class="to-top" aria-label="Back to top" data-top>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
-    </a>
+      <div style="position: sticky; bottom: 24px; z-index: 20; height: 48px; margin: -128px 24px 80px 0; display: flex; justify-content: flex-end; pointer-events: none">
+        <a href="#top" aria-label="Back to top" class="totop" style={`width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; ${light ? 'background: rgba(255, 255, 255, 0.6); color: #0A0A0A; border: 1px solid rgba(0, 0, 0, 0.1)' : 'background: rgba(30, 30, 30, 0.5); color: #F5F5F5; border: 1px solid rgba(255, 255, 255, 0.14)'}; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%)`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></a>
+      </div>
+      <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; padding: 28px clamp(20px, 4vw, 56px); background: #0A0A0A; border-top: 1px solid #262626; font-size: 14px; color: #A3A3A3">
+        <span class="reveal">© 2026 Ghoniyyu Maulidi · Jakarta, Indonesia</span>
+        <nav aria-label="Social" class="reveal" style="display: flex; flex-wrap: wrap; gap: 8px 28px; color: #F5F5F5">
+          <a href={LINKEDIN}>LinkedIn</a>
+          <a href={INSTAGRAM}>Instagram</a>
+        </nav>
+      </footer>
+    </div>
 
     <script>
-      // Mobile menu
-      const btn = document.querySelector<HTMLButtonElement>('[data-menu]');
-      const nav = document.querySelector('[data-nav]');
-      btn?.addEventListener('click', () => {
-        const open = nav?.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(!!open));
+      // Shared motion for every page:
+      // reveal on scroll, numbers that count up, the back-to-top button,
+      // the jump links in case studies, and the soft light inside hovered cards.
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function countUp(el: Element) {
+        el.querySelectorAll<HTMLElement>('.count').forEach((c) => {
+          const to = Number(c.dataset.to);
+          if (still) { c.textContent = String(to); return; }
+          const t0 = performance.now(), d = 1600;
+          const tick = (t: number) => {
+            const p = Math.min(1, (t - t0) / d);
+            c.textContent = String(p < 1 ? Math.round(to * (1 - Math.pow(2, -10 * p))) : to);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
+
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        if (e.target.classList.contains('cnt')) countUp(e.target);
+        io.unobserve(e.target);
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.grow, .cnt, .reveal, .zoom').forEach((el) => {
+        if (el.classList.contains('cnt')) el.querySelectorAll('.count').forEach((c) => { c.textContent = '0'; });
+        io.observe(el);
       });
 
-      // Back to top appears after scrolling one screen
-      const top = document.querySelector('[data-top]');
-      const onScroll = () => top?.classList.toggle('show', window.scrollY > window.innerHeight);
-      window.addEventListener('scroll', onScroll, { passive: true });
+      const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > innerHeight * 0.8);
+      addEventListener('scroll', onScroll, { passive: true });
       onScroll();
 
-      // Reveal (fade up) and grow (small to full size) as elements enter the screen
-      const io = new IntersectionObserver(
-        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-        { threshold: 0.12 }
-      );
-      const watch = () => document.querySelectorAll('.reveal:not(.in), .grow:not(.in)').forEach((el) => io.observe(el));
-      watch();
-      document.addEventListener('works:filtered', watch);
+      const jumpLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.jump a'));
+      if (jumpLinks.length) {
+        const jo = new IntersectionObserver((es) => es.forEach((e) => {
+          if (e.isIntersecting) jumpLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('article section[id]').forEach((s) => jo.observe(s));
+      }
+
+      document.querySelectorAll<HTMLElement>('.tgrid').forEach((grid) => grid.addEventListener('mousemove', (e) => {
+        const card = (e.target as HTMLElement).closest<HTMLElement>('.tcard');
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      }));
     </script>
   </body>
 </html>

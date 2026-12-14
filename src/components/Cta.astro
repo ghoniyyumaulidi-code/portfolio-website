@@ -1,28 +1,15 @@
 ---
-import { EMAIL } from '../lib/site';
-interface Props {
-  line1: string;
-  line2: string;
-  primary?: { label: string; href: string };
-  secondary?: { label: string; href: string };
-  socials?: boolean;
-}
-const {
-  line1,
-  line2,
-  primary = { label: 'Email me', href: `mailto:${EMAIL}` },
-  secondary,
-  socials = false,
-} = Astro.props;
+// Closing call to action. kind="role" for companies, kind="project" for freelance clients.
+import Tbtn from './Tbtn.astro';
+import { EMAIL, RESUME_URL, UPWORK } from '../lib/site';
+interface Props { kind?: 'role' | 'project'; padTop?: string; divider?: boolean }
+const { kind = 'role', padTop = '80px', divider = false } = Astro.props;
+const title = kind === 'role' ? 'Have a Role in Mind?' : 'Have a Project in Mind?';
 ---
-<section class="cta">
-  <div class="cta-row">
-    <div>
-      <h2 class="h-hero reveal">{line1}<br />{line2}</h2>
-      <div class="btns reveal" style="margin-top: 40px">
-        <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
-        {secondary && <a class="btn" href={secondary.href}>{secondary.label}</a>}
-      </div>
-    </div>
+<section style={`padding: ${padTop} clamp(20px, 4vw, 56px) 140px; background: #0A0A0A; color: #F5F5F5${divider ? '; border-top: 1px solid #262626' : ''}`}>
+  <h2 class="reveal" style="margin: 0; font-weight: 400; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.06; letter-spacing: -0.015em">{title}<br />Let's Talk.</h2>
+  <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0 0 -18px">
+    <Tbtn href={`mailto:${EMAIL}`} label="Email Me" />
+    {kind === 'role' ? <Tbtn href={RESUME_URL} label="View Resume" external /> : <Tbtn href={UPWORK} label="Hire on Upwork" external />}
   </div>
 </section>
