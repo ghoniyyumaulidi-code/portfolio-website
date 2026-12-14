@@ -14,7 +14,7 @@ export default defineConfig({
         S.list()
           .title('Content')
           .items([
-            S.documentTypeListItem('caseStudy').title('Selected Case'),
+            S.documentTypeListItem('caseStudy').title('Case Studies'),
             S.documentTypeListItem('work').title('Works'),
           ]),
     }),

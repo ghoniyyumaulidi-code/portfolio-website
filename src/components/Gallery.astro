@@ -1,0 +1,43 @@
+---
+// Works gallery as a bento: one large tile next to two small ones, then a row of three,
+// then the large tile on the other side. Images fill their tile (cropped to fit).
+import type { Block, Media } from '../lib/types';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+
+type Tile = { media?: Media; video?: string; poster?: string; caption?: string };
+const tiles: Tile[] = [];
+for (const b of blocks as any[]) {
+  if (b._type === 'image') tiles.push({ media: b.image, caption: b.caption });
+  else if (b._type === 'imagePair') { tiles.push({ media: b.left }); tiles.push({ media: b.right, caption: b.caption }); }
+  else if (b._type === 'video') tiles.push({ video: b.url, poster: b.poster?.url, caption: b.caption });
+}
+// Rows: big + two small, a row of three, two small + big, and so on.
+// The end is balanced so no tile is left alone: 4 left = a row of four, 2 left = two halves.
+const kinds: string[] = [];
+const cycle = ['bigL', 'three', 'bigR'];
+let left = tiles.length, c = 0;
+while (left > 0) {
+  if (left === 4) { kinds.push('q', 'q', 'q', 'q'); left = 0; break; }
+  if (left === 2) { kinds.push('h', 'h'); left = 0; break; }
+  if (left === 1) { kinds.push('f'); left = 0; break; }
+  const k = cycle[c++ % 3];
+  if (k === 'bigL') kinds.push('big', 'side', 'side');
+  else if (k === 'bigR') kinds.push('l', 'l', 'big bt-r');
+  else kinds.push('s', 's', 's');
+  left -= 3;
+}
+const cls = (i: number) => `bt bt-${kinds[i]}`;
+---
+<div class="bento">
+  {tiles.map((t, i) => (
+    <figure class={`${cls(i)} grow`}>
+      {t.video
+        ? <video src={t.video} poster={t.poster} autoplay muted loop playsinline preload="metadata"></video>
+        : t.media?.url
+          ? <img src={t.media.url} alt={t.media.alt ?? ''} loading="lazy" decoding="async" />
+          : <div class="mono bt-ph">{t.media?.placeholder ?? 'Image'}</div>}
+      {t.caption && <figcaption class="mono">{t.caption}</figcaption>}
+    </figure>
+  ))}
+</div>

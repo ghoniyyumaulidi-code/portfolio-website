@@ -4,7 +4,7 @@ interface Props { media?: Media; ratio?: number | string; contain?: boolean; cla
 const { media, ratio, contain = false, class: cls = '', style = '', tint = '#D4D4D4' } = Astro.props;
 const r = ratio ?? media?.ratio ?? 16 / 10;
 ---
-<div class={`media ${contain ? 'contain' : ''} ${cls}`} style={`aspect-ratio: ${r}; background: ${tint}; ${style}`}>
+<div class={`media ${contain ? 'contain' : ''} ${cls}`} style={`aspect-ratio: ${r}; background: ${media?.url ? '#141414' : tint}; isolation: isolate; ${style}`}>
   {media?.url
     ? <img src={media.url} alt={media.alt ?? ''} loading="lazy" decoding="async" />
     : <div class="ph mono">{media?.placeholder ?? 'Image'}</div>}

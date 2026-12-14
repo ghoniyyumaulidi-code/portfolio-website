@@ -5,7 +5,7 @@ interface Props { w: Work; cls?: string; tint?: string; ratio?: string }
 const { w, cls = '', tint = '#D4D4D4', ratio } = Astro.props;
 const r = ratio ?? String(w.cover?.ratio ?? 4 / 3);
 ---
-<a href={`/works/${w.slug}`} class={`card grow ${cls}`} data-cat={w.category} style={`aspect-ratio: ${r}`}>
+<a href={`/works/${w.slug}`} class={`card grow ${cls}`} data-cat={w.category} style={`aspect-ratio: ${r}; background: #141414; isolation: isolate`}>
   {w.cover?.url
     ? <img class="media" src={w.cover.url} alt={w.cover.alt ?? w.title} loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block" />
     : <div class="media mono" style={`width: 100%; height: 100%; background: ${tint}; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-size: 11px; color: #404040`}>{w.cover?.placeholder}</div>}
