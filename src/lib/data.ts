@@ -60,7 +60,7 @@ export async function getWorks(): Promise<Work[]> {
   if (worksCache) return worksCache;
   if (!client) return (worksCache = sampleWorks);
   const rows = await client.fetch(`*[_type == "work" && defined(slug.current)] | order(order asc, _createdAt desc){
-    ..., "slug": slug.current, cover${imageFields}, gallery${bodyQuery}
+    ..., "slug": slug.current, "video": video.asset->url, cover${imageFields}, gallery${bodyQuery}
   }`);
   if (!rows.length) return (worksCache = sampleWorks);
   return (worksCache = rows.map((r: any) => ({

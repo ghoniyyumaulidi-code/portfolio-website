@@ -35,7 +35,13 @@ export type Work = {
   category: string;
   client?: string;
   year?: string;
+  /** Live website of the project. Shown after Year when filled. */
+  url?: string;
   background?: string;
   cover: Media;
+  /** Muted looping video shown as the hero instead of the cover. */
+  video?: string;
+  /** First frame shown before the video plays. */
+  videoPoster?: string;
   gallery: Block[];
 };
