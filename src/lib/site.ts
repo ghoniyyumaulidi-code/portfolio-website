@@ -13,14 +13,14 @@ export const CATEGORIES = ['All', 'Branding', 'Website', 'Apps', 'Dashboard', 'A
 // Home: "Teams I've worked with". `logo` is a white SVG in /public/logos (leave empty to show the initials).
 // c1 and c2 are the brand colours used by the hover gradient (placeholders until the real hex codes arrive).
 export const TEAMS = [
-  { short: 'V', name: 'Vida', role: 'UI/UX Manager', year: '2022', logo: '', c1: '#00A99D', c2: '#7FD8CF' },
-  { short: 'OD', name: 'Onigiri Design Studio', role: 'Senior Design Manager', year: '2024', logo: '', c1: '#E63946', c2: '#F4A261' },
-  { short: 'KS', name: 'Kitani Studio', role: 'Co-Founder & Design Consultant', year: '2020', logo: '', c1: '#2A9D8F', c2: '#E9C46A' },
-  { short: 'LU', name: 'LUWS', role: 'Founder', year: '[Year]', logo: '', c1: '#FFFFFF', c2: '#8A8A8A' },
-  { short: 'M', name: 'Mola', role: 'Section Head UX Designer', year: '2018', logo: '', c1: '#FF3B30', c2: '#FF9500' },
-  { short: 'Mo', name: 'Moselo', role: 'UI/UX Designer', year: '2017', logo: '', c1: '#FF6B00', c2: '#FFC371' },
-  { short: 'Ol', name: 'Olride', role: 'Digital Designer', year: '2016', logo: '', c1: '#00C853', c2: '#69F0AE' },
-  { short: 'Fb', name: 'Flipbox', role: 'Graphic Designer Intern', year: '2015', logo: '', c1: '#3D5AFE', c2: '#8C9EFF' },
+  { short: 'LU', name: 'Luws', role: 'Founder', year: '2026', logo: '/logos/luws.svg', c1: '#00963A', c2: '#73C594' },
+  { short: 'OD', name: 'Onigiri Design Studio', role: 'Senior Design Manager', year: '2024', logo: '/logos/onigiri.svg', c1: '#185656', c2: '#80A2A2' },
+  { short: 'LL', name: 'Lippo Life', role: 'UI/UX Manager', year: '2022', logo: '/logos/lippolife.svg', c1: '#C81A21', c2: '#E18185' },
+  { short: 'KS', name: 'Kitani Studio', role: 'Co-Founder & Design Consultant', year: '2020', logo: '/logos/kitani.svg', c1: '#13CB73', c2: '#8B6FFF' },
+  { short: 'M', name: 'Mola', role: 'Section Head UX Designer', year: '2018', logo: '/logos/mola.svg', c1: '#084679', c2: '#7799B5' },
+  { short: 'Mo', name: 'Moselo', role: 'UI/UX Designer', year: '2017', logo: '/logos/moselo.svg', c1: '#7A3C9F', c2: '#B694CA' },
+  { short: 'Ol', name: 'Olride', role: 'Digital Designer', year: '2016', logo: '/logos/olride.svg', c1: '#FD7612', c2: '#FDB47D' },
+  { short: 'Fb', name: 'Flipbox', role: 'Graphic Designer Intern', year: '2015', logo: '/logos/flipbox.svg', c1: '#2243CE', c2: '#8598E4' },
 ];
 
 // Home: How I Work
@@ -38,7 +38,7 @@ export const PLATFORMS = [
   { short: 'Up', name: 'Upwork', value: 14, suffix: '', label: 'jobs completed', url: UPWORK, c1: '#14A800', c2: '#9BE15D' },
   { short: 'Me', name: 'Medium', value: 2, suffix: '', label: 'topics written', url: 'https://medium.com/@ghoniyyumaulidi', c1: '#FFFFFF', c2: '#6B6B6B' },
   { short: 'Be', name: 'Behance', value: 1, suffix: '', label: 'badge earned', url: '', c1: '#1769FF', c2: '#7FB2FF' }, // TODO: Behance profile link
-  { short: 'LU', name: 'LUWS', value: 3, suffix: '', label: 'products launched', url: 'https://luws.site', c1: '#FFFFFF', c2: '#8A8A8A' },
+  { short: 'LU', name: 'Luws', value: 3, suffix: '', label: 'products launched', url: 'https://luws.site', c1: '#00963A', c2: '#73C594' },
 ];
 
 // About: the two moving rows of client brands. Add `logo` (white SVG in /public/logos) to show a logo instead of the name.
@@ -76,8 +76,9 @@ export const TESTIMONIALS = Array.from({ length: 6 }, (_, i) => ({
 
 // About: Where I've Been
 export const EXPERIENCE = [
+  ['Luws', 'Founder', '2026'],
   ['Onigiri Design Studio', 'Senior Design Manager', '2024'],
-  ['Vida', 'UI/UX Manager', '2022'],
+  ['Lippo Life', 'UI/UX Manager', '2022'],
   ['Kitani Studio', 'Co-Founder & Design Consultant', '2020'],
   ['Riliv', 'UX Designer, Part Time', '2020'],
   ['Mola', 'Section Head UX Designer', '2018'],

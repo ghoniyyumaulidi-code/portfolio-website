@@ -38,7 +38,7 @@ const trail = [...(await getWorks()), ...(await getCases())].slice(0, 10).map((x
         <div class="tcard reveal" style={`--c1: ${t.c1}; --c2: ${t.c2}`}>
           <span class="liq" aria-hidden="true"><i></i><i></i></span>
           <div>
-            {t.logo ? <img src={t.logo} alt={t.name} style="height: 36px; width: auto" /> : <div class="tmark mono">{t.short}</div>}
+            {t.logo ? <img src={t.logo} alt={t.name} width="60" height="60" style="display: block; width: 60px; height: 60px; margin: -12px 0 -12px -12px" /> : <div class="tmark mono">{t.short}</div>}
             <div class="tname">{t.name}</div>
           </div>
           <div><div style="font-size: 16px; line-height: 1.4; color: #f5f5f5">{t.role}</div><div class="mono" style="margin-top: 10px; font-size: 12px; color: #737373">{t.year}</div></div>
