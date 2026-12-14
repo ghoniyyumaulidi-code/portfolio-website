@@ -48,7 +48,7 @@ const h2s = 'margin: 0 0 16px; font-size: 32px; font-weight: 400; line-height: 1
 const ph = 'border-radius: 14px; background: #F2F2F2; display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px; font-size: 11px; color: #6B6B6B';
 ---
 <Layout title={`${c.title} · Ghoniyyu Maulidi`} description={c.summary} light active="case">
-  <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr); column-gap: 48px; padding: 0 clamp(20px, 4vw, 56px)">
+  <div class="cgrid" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 680px) minmax(0, 1fr); column-gap: 48px; padding: 0 clamp(20px, 4vw, 56px)">
     <section style="grid-column: 2; padding: 80px 0 56px">
       {c.company && <div class="mono" style="font-size: 12px; color: #6B6B6B">{c.company}</div>}
       <h1 style="margin: 20px 0 0; font-weight: 400; font-size: clamp(44px, 5vw, 76px); line-height: 1; letter-spacing: -0.02em">

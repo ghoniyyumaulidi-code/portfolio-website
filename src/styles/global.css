@@ -240,3 +240,66 @@ h1 .reel{height:1.04em}
 .fchip:hover,.fchip.on{color:#F5F5F5}
 .fchip.on{background:rgba(255,255,255,.08)}
 .grow{transform:scale(.8);opacity:.35;transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity 1.2s ease}.grow.in{transform:none;opacity:1}
+/* RESPONSIVE + FEEDBACK FIXES */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html,body{overflow-x:clip}
+.logo{white-space:nowrap}
+/* Where I've Been: only dim the other rows while a row is hovered, not the empty space */
+.bgrid>div:hover .brow{opacity:1}
+.bgrid>div:has(.brow:hover) .brow{opacity:.4}
+.bgrid>div .brow:hover{opacity:1}
+/* Case list floating cover only where there is a mouse and room for it */
+@media (hover:none),(max-width:800px){.clist .float{display:none !important}}
+/* Works cards: no hover on touch screens, so keep the title visible */
+@media (hover:none){.card .info{opacity:1}}
+/* About hero bento: sizes follow the bento itself */
+.abento{container-type:inline-size}
+.ab-clock #jkt{font-size:clamp(16px,6.2cqw,28px) !important}
+.ab-clock .mono{font-size:clamp(9px,2.4cqw,11px) !important}
+.meet-name{max-width:calc(100% - 24px);box-sizing:border-box;font-size:clamp(10px,2.6cqw,12px)}
+.meet-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex}
+.meet-name svg{flex:none}
+.ab{font-size:clamp(9px,2.4cqw,11px)}
+@media (max-width:600px){
+  .abento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;aspect-ratio:auto}
+  .ab-portrait{grid-column:1;grid-row:1 / span 2}
+  .ab-meet{grid-column:2;grid-row:1;aspect-ratio:1}
+  .ab-zoom{grid-column:2;grid-row:2;aspect-ratio:1}
+  .ab-clock{grid-column:1/-1;grid-row:3;flex-direction:row;align-items:center;padding:18px 20px}
+  .ab-clock #jkt{font-size:28px !important}
+  .ab-clock .mono,.ab{font-size:11px !important}
+}
+/* Around the web cards */
+.pgrid .tcard.pc{flex-wrap:wrap;gap:12px 16px;justify-content:space-between}
+@media (max-width:600px){.pgrid{grid-template-columns:1fr}}
+/* Team cards on small screens */
+@media (max-width:600px){
+  .tgrid{gap:12px}
+  .teams .tcard{height:auto;min-height:200px;padding:18px;gap:24px}
+  .teams .tname{font-size:18px}
+  .teams .tcard div[style*="font-size: 16px"]{font-size:14px !important}
+}
+/* Section titles keep their button on the same line on phones */
+@media (max-width:600px){
+  h2[style*="Instrument Serif"]{font-size:clamp(40px,11vw,48px) !important}
+  .cchip{height:72px;min-width:160px;padding:0 24px;font-size:18px;border-radius:16px}
+  .qslide{padding:24px}
+  .hw{gap:48px}
+}
+/* Case detail: full width text column on tablets and phones */
+@media (max-width:900px){.cgrid{grid-template-columns:0 minmax(0,1fr) 0 !important;column-gap:0 !important}}
+/* Works filter sits under the title on phones */
+@media (max-width:700px){.wfilter{justify-content:flex-start;margin-right:0;margin-left:-18px}}
+@media (max-width:600px){.nav{grid-template-columns:minmax(0,1fr) auto}.nav .logo{font-size:22px}}
+@media (max-width:900px){.collage{width:100%;max-width:520px;margin:0 auto}}
+/* Phones: jump links stop before the back-to-top button */
+@media (max-width:700px){.jump{justify-self:start;max-width:calc(100% - 64px);margin-left:0}.jump a{padding:9px 14px;font-size:13px}}
+/* Team cards: role and year always sit at the bottom, names wrap cleanly */
+.teams .tcard>div:first-child{min-width:0}
+@media (max-width:600px){.teams .tcard{min-height:210px}.teams .tcard .tname{font-size:17px}}
+@media (max-width:380px){.tgrid:not(.pgrid){grid-template-columns:1fr}.teams .tcard{min-height:0;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:16px}.teams .tcard>div:last-child{text-align:right}}
+@media (max-width:800px){.wgrid{grid-template-columns:minmax(0,1fr);column-gap:0}}
+@media (max-width:600px){.card .info{left:12px;bottom:12px;max-width:calc(100% - 24px);box-sizing:border-box;white-space:normal !important;font-size:14px !important}}
+@media (max-width:600px){h2[style*="Instrument Serif"]{font-size:clamp(34px,10.5vw,48px) !important}.tbtn{white-space:nowrap}}
+@media (max-width:400px){.nav .logo{font-size:19px}.nav .end{gap:6px}.hbg>span{padding:8px 14px}}

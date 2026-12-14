@@ -4,7 +4,7 @@ import Tbtn from './Tbtn.astro';
 interface Props { title: string; href?: string; label?: string; italic?: boolean }
 const { title, href, label = 'View More', italic = false } = Astro.props;
 ---
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 56px">
-  <h2 class="reveal" style={`margin: 0; font-family: 'Instrument Serif', serif; font-style: ${italic ? 'italic' : 'normal'}; font-weight: 400; font-size: clamp(48px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.02em`}>{title}</h2>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; margin-bottom: 56px">
+  <h2 class="reveal" style={`margin: 0; font-family: 'Instrument Serif', serif; font-style: ${italic ? 'italic' : 'normal'}; font-weight: 400; font-size: clamp(48px, 5.4vw, 84px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap`}>{title}</h2>
   <div style="margin-right: -18px">{href && <Tbtn href={href} label={label} />}</div>
 </div>

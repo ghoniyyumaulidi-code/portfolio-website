@@ -27,7 +27,7 @@ export const TEAMS = [
 export const HOW_I_WORK = [
   { art: 'pixels', title: 'Design Sensibility', body: 'Good visual taste and a keen eye for detail, with the ability to spot opportunities and provide insights that elevate overall design quality.' },
   { art: 'run', title: 'Fast Responsiveness', body: 'Quick to respond, act on feedback, and deliver tasks efficiently while keeping projects on track and moving forward.' },
-  { art: 'quarters', title: 'Quick Adaptability', body: "Genuine to read a team's culture and rhythm, then fit in and contribute without needing a long warm-up." },
+  { art: 'quarters', title: 'Quick Adaptability', body: "Sharp at reading a team's culture and rhythm, then fitting in and contributing without needing a long warm-up." },
   { art: 'stairs', title: 'Strategic Awareness', body: 'Seeing the wider context of every project, weighing risks and trade-offs so design, product and business move in the same direction.' },
 ];
 
@@ -42,7 +42,7 @@ export const PLATFORMS = [
 ];
 
 // About: the two moving rows of client brands. Add `logo` (white SVG in /public/logos) to show a logo instead of the name.
-export const CLIENT_LABEL = '40+ projects delivered';
+export const CLIENT_LABEL = '50+ projects delivered';
 export const CLIENTS_ROW_1 = Array.from({ length: 8 }, (_, i) => ({ name: `[Client brand ${i + 1}]`, logo: '' }));
 export const CLIENTS_ROW_2 = Array.from({ length: 8 }, (_, i) => ({ name: `[Client brand ${i + 9}]`, logo: '' }));
 
