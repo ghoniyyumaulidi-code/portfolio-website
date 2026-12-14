@@ -1,4 +1,5 @@
 import { defineField, defineType, defineArrayMember } from 'sanity';
+import { orderRankField, orderRankOrdering } from '@sanity/orderable-document-list';
 
 // Shared building blocks for long content: text, headings, single images,
 // two images side by side, and muted looping videos.
@@ -7,7 +8,10 @@ const mediaImage = defineArrayMember({
   name: 'image',
   title: 'Image',
   options: { hotspot: true },
-  fields: [{ name: 'caption', type: 'string', title: 'Caption (optional)' }],
+  fields: [
+    { name: 'alt', type: 'string', title: 'What the image shows', description: 'Also shown as a grey placeholder while the image is still empty.' },
+    { name: 'caption', type: 'string', title: 'Caption (optional)' },
+  ],
 });
 
 const imagePair = defineArrayMember({
@@ -82,9 +86,14 @@ const richText = defineArrayMember({
   styles: [
     { title: 'Normal', value: 'normal' },
     { title: 'Section heading', value: 'h2' },
+    { title: 'Sub heading', value: 'h3' },
+    { title: 'Quote / How might we', value: 'blockquote' },
   ],
-  lists: [{ title: 'Bullets', value: 'bullet' }],
-  marks: { decorators: [{ title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }] },
+  lists: [{ title: 'Bullets', value: 'bullet' }, { title: 'Numbers', value: 'number' }],
+  marks: {
+    decorators: [{ title: 'Bold', value: 'strong' }, { title: 'Italic', value: 'em' }],
+    annotations: [{ name: 'link', type: 'object', title: 'Link', fields: [{ name: 'href', type: 'string', title: 'URL or page, e.g. /case/... or https://...' }] }],
+  },
 });
 
 export const caseStudy = defineType({
@@ -111,9 +120,9 @@ export const caseStudy = defineType({
       description: 'Use "Section heading" for each part (Overview, The problem…). They become the jump links at the bottom of the screen.',
       of: [richText, mediaImage, imagePair, video],
     }),
-    defineField({ name: 'order', type: 'number', description: 'Lower numbers show first' }),
+    orderRankField({ type: 'caseStudy' }),
   ],
-  orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
+  orderings: [orderRankOrdering],
   preview: { select: { title: 'title', subtitle: 'company', media: 'cover' } },
 });
 
@@ -152,9 +161,9 @@ export const work = defineType({
       description: 'Each row fills one screen. Drag rows to change the order.',
       of: [galleryRow],
     }),
-    defineField({ name: 'order', type: 'number', description: 'Lower numbers show first' }),
+    orderRankField({ type: 'work' }),
   ],
-  orderings: [{ title: 'Order', name: 'order', by: [{ field: 'order', direction: 'asc' }] }],
+  orderings: [orderRankOrdering],
   preview: { select: { title: 'title', subtitle: 'category', media: 'cover' } },
 });
 

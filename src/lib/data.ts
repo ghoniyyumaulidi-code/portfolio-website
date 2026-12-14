@@ -31,7 +31,7 @@ const bodyQuery = `[]{
 
 function mapBody(body: any[] = []): Block[] {
   return body.map((b) => {
-    if (b._type === 'image') return { _type: 'image', _key: b._key, image: img(b, 1600)!, caption: b.caption };
+    if (b._type === 'image') return { _type: 'image', _key: b._key, image: img(b, 1600) ?? { placeholder: b.alt || 'Image', ratio: 16 / 9 }, caption: b.caption };
     if (b._type === 'imagePair') return { _type: 'imagePair', _key: b._key, left: img(b.left, 1200)!, right: img(b.right, 1200)!, caption: b.caption };
     if (b._type === 'video') return { _type: 'video', _key: b._key, url: b.url, poster: img(b.poster, 1600), caption: b.caption };
     return b;
@@ -53,7 +53,7 @@ let worksCache: Work[] | null = null;
 export async function getCases(): Promise<CaseStudy[]> {
   if (casesCache) return casesCache;
   if (!client) return (casesCache = sampleCases);
-  const rows = await client.fetch(`*[_type == "caseStudy" && defined(slug.current)] | order(order asc, _createdAt desc){
+  const rows = await client.fetch(`*[_type == "caseStudy" && defined(slug.current)] | order(orderRank asc, _createdAt desc){
     ..., "slug": slug.current, cover${imageFields}, body${bodyQuery}
   }`);
   if (!rows.length) return (casesCache = sampleCases);
@@ -68,7 +68,7 @@ export async function getCases(): Promise<CaseStudy[]> {
 export async function getWorks(): Promise<Work[]> {
   if (worksCache) return worksCache;
   if (!client) return (worksCache = sampleWorks);
-  const rows = await client.fetch(`*[_type == "work" && defined(slug.current)] | order(order asc, _createdAt desc){
+  const rows = await client.fetch(`*[_type == "work" && defined(slug.current)] | order(orderRank asc, _createdAt desc){
     ..., "slug": slug.current, cover${imageFields},
     "hero": hero{ image${imageFields}, "video": video.asset->url },
     rows[]{ _key, layout, caption, items[]{ alt, image${imageFields}, "video": video.asset->url } }

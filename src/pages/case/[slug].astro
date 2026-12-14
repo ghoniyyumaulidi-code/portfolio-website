@@ -40,6 +40,7 @@ const plan = [
 ];
 const list = outline ? plan.map(([t, p]) => ({ title: t, note: p, blocks: [] as Block[] })) : sections.map((s) => ({ ...s, note: '' }));
 
+const metricAt = (() => { const i = list.findIndex((s) => /result|outcome/i.test(s.title)); return i >= 0 ? i : list.length - 1; })();
 const info = [['Role', c.role], ['Year', c.year], ['Platform', c.platform], ['Team', c.team?.length ? c.team.join(', ') : '']].filter(([, v]) => v);
 const half = c.title.split(' ');
 const cut = Math.ceil(half.length / 2);
@@ -72,7 +73,7 @@ const ph = 'border-radius: 14px; background: #F2F2F2; display: flex; align-items
       {list.map((s, n) => (
         <section id={id(s.title)} style={n === 0 ? 'padding: 0 0 56px' : `padding: ${n === list.length - 1 ? '56px 0 0' : '56px 0'}; border-top: 1px solid #E5E5E5`}>
           <h2 class="reveal" style={h2s}>{s.title}</h2>
-          {n === list.length - 1 && c.metricValue && (
+          {n === metricAt && c.metricValue && (
             <div class="reveal" style="display: flex; flex-wrap: wrap; gap: 24px 56px; margin: 8px 0 32px">
               <div><div style="font-size: 56px; line-height: 1; letter-spacing: -0.02em; color: #0A0A0A">{c.metricValue}</div><div style="margin-top: 8px; font-size: 16px; color: #6B6B6B">{c.metricLabel}</div></div>
             </div>

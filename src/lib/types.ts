@@ -7,7 +7,7 @@ export type Media = {
 };
 
 export type Block =
-  | { _type: 'block'; _key: string; style?: string; listItem?: string; children: { text: string; marks?: string[] }[] }
+  | { _type: 'block'; _key: string; style?: string; listItem?: string; markDefs?: { _key: string; _type: string; href?: string }[]; children: { text: string; marks?: string[] }[] }
   | { _type: 'image'; _key: string; image: Media; caption?: string }
   | { _type: 'imagePair'; _key: string; left: Media; right: Media; caption?: string }
   | { _type: 'video'; _key: string; url?: string; poster?: Media; caption?: string };
