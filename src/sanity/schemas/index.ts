@@ -50,6 +50,17 @@ const mediaItem = defineArrayMember({
   preview: { select: { media: 'image', alt: 'alt', video: 'video.asset.originalFilename' }, prepare: (v) => ({ media: v.media, title: v.video ? `Video: ${v.video}` : v.alt || 'Image' }) },
 });
 
+const embed = defineArrayMember({
+  type: 'object',
+  name: 'embed',
+  title: 'Prototype / embed (Figma, YouTube)',
+  fields: [
+    { name: 'url', type: 'string', title: 'Link', description: 'A Figma prototype or file link, or a YouTube link. Make sure it is shared as "anyone with the link can view".' },
+    { name: 'caption', type: 'string', title: 'Caption (optional)' },
+  ],
+  preview: { select: { title: 'caption', subtitle: 'url' }, prepare: (v: any) => ({ title: v.title || 'Embed', subtitle: v.subtitle }) },
+});
+
 const LAYOUTS = [
   { title: '1 item, centred (one screen tall)', value: 'single' },
   { title: '2 items, equal', value: 'equal' },
@@ -118,7 +129,7 @@ export const caseStudy = defineType({
       title: 'Content',
       type: 'array',
       description: 'Use "Section heading" for each part (Overview, The problem…). They become the jump links at the bottom of the screen.',
-      of: [richText, mediaImage, imagePair, video],
+      of: [richText, mediaImage, imagePair, video, embed],
     }),
     orderRankField({ type: 'caseStudy' }),
   ],
