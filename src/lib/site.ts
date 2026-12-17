@@ -3,7 +3,7 @@
 
 export const EMAIL = 'ghoniyyumaulidi@gmail.com';
 // Put your resume PDF in /public as resume.pdf
-export const RESUME_URL = '/resume.pdf';
+export const RESUME_URL = '/Ghoniyyu-Maulidi-Resume.pdf';
 export const LINKEDIN = 'https://www.linkedin.com/in/ghoniyyu-maulidi-430644100/';
 export const INSTAGRAM = 'https://www.instagram.com/ghoniyyumaulidi/';
 export const UPWORK = 'https://www.upwork.com/freelancers/~0175f4cf8f669b5e0a';
@@ -61,24 +61,24 @@ export const LOVE_TEXT = [
 // cut: transparent cut-out (no frame). video: looping clip with a still poster.
 export const LOVE_PIECES: { label: string; src: string; poster?: string; ratio: number; left: number; top: number; width: number; r: number; cut?: boolean; video?: boolean; z?: number }[] = [
   { label: 'Cooking with my kid', src: '/love/grill.mp4', poster: '/love/grill.jpg', video: true, ratio: 480 / 854, left: 35, top: 1, width: 25, r: -2 },
-  { label: 'Friends', src: '/love/friends.webp', ratio: 3 / 4, left: 66, top: 5, width: 26, r: 3 },
-  { label: 'Chelsea FC', src: '/love/chelsea.webp', ratio: 1, left: 8, top: 4, width: 19, r: -8, cut: true },
-  { label: 'Togekiss', src: '/love/togekiss.webp', ratio: 600 / 483, left: 0, top: 25, width: 31, r: 4, cut: true },
-  { label: 'Pudge, Dota 2', src: '/love/pudge.mp4', poster: '/love/pudge.jpg', video: true, ratio: 480 / 890, left: 9, top: 47, width: 22, r: -4 },
-  { label: 'Dota', src: '/love/dota.webp', ratio: 1, left: 25, top: 43, width: 12, r: 8, cut: true, z: 3 },
-  { label: 'Home cooking', src: '/love/cooking.webp', ratio: 4 / 5, left: 36, top: 45, width: 22, r: 5 },
-  { label: 'Tennis', src: '/love/tennis.webp', ratio: 3 / 4, left: 63, top: 38, width: 24, r: -3 },
+  { label: 'Tennis', src: '/love/tennis.webp', ratio: 3 / 4, left: 67, top: 3, width: 24, r: 3 },
+  { label: 'Togekiss', src: '/love/togekiss.webp', ratio: 600 / 483, left: 0, top: 9, width: 32, r: -4, cut: true },
+  { label: 'Pudge, Dota 2', src: '/love/pudge.mp4', poster: '/love/pudge.jpg', video: true, ratio: 480 / 890, left: 9, top: 44, width: 22, r: -4 },
+  { label: 'Dota', src: '/love/dota.webp', ratio: 1, left: 25, top: 40, width: 12, r: 8, cut: true, z: 3 },
+  { label: 'Friends', src: '/love/friends.webp', ratio: 3 / 4, left: 36, top: 42, width: 25, r: 4, z: 2 },
+  { label: 'Hydroponic veggies', src: '/love/cooking.webp', ratio: 4 / 5, left: 64, top: 35, width: 23, r: -3 },
   { label: 'Claude', src: '/love/claude.webp', ratio: 1, left: 88, top: 31, width: 11, r: 10, cut: true, z: 3 },
-  { label: 'One Piece', src: '/love/onepiece.webp', ratio: 520 / 715, left: 40, top: 71, width: 20, r: -5, cut: true },
-  { label: 'Eden Hazard', src: '/love/hazard.webp', ratio: 620 / 696, left: 64, top: 67, width: 27, r: 3, cut: true },
-  { label: 'Figma', src: '/love/figma.svg', ratio: 2 / 3, left: 30, top: 80, width: 7, r: -10, cut: true, z: 3 },
+  { label: 'One Piece', src: '/love/onepiece.webp', ratio: 520 / 715, left: 37, top: 74, width: 20, r: -5, cut: true },
+  { label: 'Eden Hazard', src: '/love/hazard.webp', ratio: 620 / 696, left: 63, top: 68, width: 27, r: 3, cut: true },
+  { label: 'Chelsea FC', src: '/love/chelsea.webp', ratio: 1, left: 83, top: 61, width: 16, r: 8, cut: true, z: 4 },
+  { label: 'Figma', src: '/love/figma.svg', ratio: 2 / 3, left: 29, top: 80, width: 7, r: -10, cut: true, z: 3 },
 ];
 
 // About: Kind Words. Paste real reviews only.
 export const TESTIMONIALS = [
   { quote: "Working with Ghony was great from start to finish. He delivered exceptional quality within the agreed timeline, knew when to follow instructions precisely and when to push back with better solutions, and communicated proactively throughout. I'd hire him again right away. Highly recommended!", name: 'Alan Mac', role: 'Branding Asset Production · Upwork', photo: '/about/t-alan.webp' },
   { quote: "Thank you so much for your support and excellent work on this project. It's been a pleasure collaborating with you.", name: 'Steven Penafort', role: 'Director, First Ambulance', photo: '/about/t-steven.webp' },
-  { quote: "It's my pleasure to recommend Kitani Studio. Out of several competing entries for our company website, they stood out not only by winning the contest, but by submitting two outstanding concepts that showed creativity, strategic thinking, and a deep understanding of user experience and branding.", name: 'Wassim Sami', role: 'Chairman & CEO, Farhoud Ventures', photo: '' },
+  { quote: "It's my pleasure to recommend Kitani Studio. Out of several competing entries for our company website, they stood out not only by winning the contest, but by submitting two outstanding concepts that showed creativity, strategic thinking, and a deep understanding of user experience and branding.", name: 'Wassim Sami', role: 'Chairman & CEO, Farhoud Ventures', photo: '/about/t-wassim.webp' },
   { quote: "I had a wonderful time working with Ghoni and Endra on mocking up my website. From defining the concept and setting the direction to our weekly fine-tuning, it never felt like working with an agency. A perfect go-to for solo founders and budding startup teams.", name: 'Neil Cheong', role: 'COO, Guide', photo: '/about/t-neil.webp' },
   { quote: "I really enjoy working with Muhamad. His design skills are top notch, and he is great about communicating progress and delivering on time. I would highly recommend working with him.", name: 'John Oerter', role: 'CTO, Experience Dance', photo: '/about/t-john.webp' },
   { quote: "Ghoni was a pleasure to work with. He is responsive and accountable throughout the project, and has the skillsets to back it up. I'm very happy with his work, and will 100% engage him for future projects.", name: 'Georgina Pang', role: 'CEO, Glyde Studio', photo: '/about/t-georgina.webp' },

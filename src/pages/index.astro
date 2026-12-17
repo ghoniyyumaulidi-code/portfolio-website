@@ -91,17 +91,27 @@ const trail = [...(await getWorks()), ...(await getCases())].slice(0, 10).map((x
     // Warm the small thumbnails up front so the first tiles never appear empty.
     const warm = () => pool.forEach((p) => { if (p.src) { const i = new Image(); i.decoding = 'async'; i.src = p.src; i.decode?.().catch(() => {}); } });
     ('requestIdleCallback' in window ? (window as any).requestIdleCallback(warm) : setTimeout(warm, 300));
-    const tiles: { el: HTMLElement; x: number; y: number; vx: number; vy: number; r: number; vr: number }[] = [];
+    const tiles: { el: HTMLElement; x: number; y: number; vx: number; vy: number; r: number; vr: number; age: number; die: number }[] = [];
     let last: { x: number; y: number } | null = null, lastSpawn: { x: number; y: number } | null = null, k = 0, raf = 0;
-    const step = () => {
+    // Each tile lives a short while, then fades and shrinks away instead of being cut off.
+    const LIFE = 55, FADE = 35;
+    let prev = 0;
+    const step = (now: number) => {
+      const dt = prev ? Math.min((now - prev) / 16.7, 2.5) : 1; prev = now;
       const h = hero!.clientHeight;
       for (let i = tiles.length - 1; i >= 0; i--) {
         const t = tiles[i];
-        t.vy += 0.55; t.x += t.vx; t.y += t.vy; t.vx *= 0.99; t.r += t.vr;
-        t.el.style.transform = `translate(${t.x}px,${t.y}px) translate(-50%,-50%) rotate(${t.r}deg)`;
-        if (t.y - 200 > h) { t.el.remove(); tiles.splice(i, 1); }
+        t.age += dt;
+        t.vy += 0.38 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.vx *= Math.pow(0.985, dt); t.r += t.vr * dt;
+        if (t.y > h - 140 && t.die > t.age + FADE * 0.6) t.die = t.age + FADE * 0.6;
+        const k = t.age < t.die ? 0 : Math.min(1, (t.age - t.die) / FADE);
+        const e = k * k * (3 - 2 * k);
+        const a = Math.min(1, t.age / 9), pop = 1 - (1 - a) * (1 - a) * (1 - a);
+        t.el.style.opacity = String(Math.min(1, t.age / 4) * (1 - e));
+        t.el.style.transform = `translate3d(${t.x}px,${t.y}px,0) translate(-50%,-50%) rotate(${t.r}deg) scale(${(0.7 + 0.3 * pop) * (1 - e * 0.25)})`;
+        if (k >= 1) { t.el.remove(); tiles.splice(i, 1); }
       }
-      raf = tiles.length ? requestAnimationFrame(step) : 0;
+      if (tiles.length) raf = requestAnimationFrame(step); else { raf = 0; prev = 0; }
     };
     hero!.addEventListener('mousemove', (e) => {
       if (!pool.length) return;
@@ -111,7 +121,8 @@ const trail = [...(await getWorks()), ...(await getCases())].slice(0, 10).map((x
       last = { x, y };
       if (lastSpawn && Math.hypot(x - lastSpawn.x, y - lastSpawn.y) < 90) return;
       lastSpawn = { x, y };
-      if (tiles.length > 22) tiles.shift()!.el.remove();
+      // Too many on screen: let the oldest ones fade out early rather than vanish.
+      tiles.slice(0, Math.max(0, tiles.length - 16)).forEach((t) => { if (t.die > t.age) t.die = t.age; });
       const p = pool[k % pool.length];
       const el = document.createElement('div');
       el.className = 'drop mono';
@@ -121,7 +132,8 @@ const trail = [...(await getWorks()), ...(await getCases())].slice(0, 10).map((x
       if (p.src) { el.style.backgroundImage = `url(${p.src})`; el.style.backgroundSize = 'cover'; } else el.textContent = p.label;
       k++;
       layer!.appendChild(el);
-      tiles.push({ el, x, y, vx: vx * 0.6, vy: vy * 0.6 - 2, r: (Math.random() - 0.5) * 16, vr: (Math.random() - 0.5) * 2.4 });
+      tiles.push({ el, x, y, vx: vx * 0.5, vy: vy * 0.5 - 2.5, r: (Math.random() - 0.5) * 16, vr: (Math.random() - 0.5) * 1.6, age: 0, die: LIFE });
+      el.style.opacity = '0';
       if (!raf) raf = requestAnimationFrame(step);
     });
   }

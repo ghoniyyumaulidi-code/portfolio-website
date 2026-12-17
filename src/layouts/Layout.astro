@@ -85,6 +85,13 @@ const links = [
       }), { rootMargin: '250px 0px' });
       document.querySelectorAll<HTMLImageElement>('img[data-anim]').forEach((el) => animIO.observe(el));
 
+      // Looping videos only play while on screen, so off-screen ones never cost frames.
+      const vidIO = new IntersectionObserver((es) => es.forEach((e) => {
+        const v = e.target as HTMLVideoElement;
+        if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }), { rootMargin: '200px 0px' });
+      document.querySelectorAll<HTMLVideoElement>('video[autoplay][loop]').forEach((v) => vidIO.observe(v));
+
       // Thin progress bar when leaving for another page of the site.
       const pbar = document.getElementById('pbar');
       document.addEventListener('click', (e) => {

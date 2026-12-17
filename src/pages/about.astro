@@ -38,7 +38,7 @@ const year = 'font-size: 12px; color: #737373';
       <div class="ab ab-zoom zoom mono">
         {ABOUT_MEDIA.zoom ? <img src={ABOUT_MEDIA.zoom} alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover" /> : 'Zoom thumbnail'}
       </div>
-      <div class="ab ab-clock zoom"><span class="mono" style="font-size: 11px; color: #737373">Jakarta</span><span id="jkt" style="font-size: 28px; letter-spacing: -0.01em; color: #F5F5F5">--:--</span></div>
+      <div class="ab ab-clock zoom"><span class="mono" style="font-size: 11px; color: #737373">Jakarta</span><span id="jkt" style="letter-spacing: -0.02em; color: #F5F5F5; font-variant-numeric: tabular-nums">--:--:--</span></div>
     </div>
   </section>
 
@@ -134,8 +134,8 @@ const year = 'font-size: 12px; color: #737373';
   // Jakarta clock, updated every 30 seconds.
   const jkt = document.getElementById('jkt');
   if (jkt) {
-    const set = () => { jkt.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }); };
-    set(); setInterval(set, 30000);
+    const set = () => { jkt.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Jakarta' }); };
+    set(); setInterval(set, 1000);
   }
 
   // Kind Words: one review at a time, moves on every 8 s, pauses on hover.

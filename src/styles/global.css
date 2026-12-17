@@ -341,12 +341,10 @@ html,body{overflow-x:clip}
 .pic{opacity:0;transition:opacity .5s ease}
 .pic.ld{opacity:1}
 .sk{position:relative}
-.sk::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
-  background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%) #141414;background-size:220% 100%;
-  animation:shimmer 1.4s linear infinite;transition:opacity .45s ease}
+.sk::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:#1C1C1C;animation:skp 1.2s ease-in-out infinite alternate;transition:opacity .4s ease}
 .sk.ld::after{opacity:0;animation:none}
 .whero.sk::after,.gcell.sk::after{border-radius:16px}
-@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes skp{from{opacity:.55}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sk::after{animation:none}}
 /* Work thumbnails: no dimming on hover, just a slow zoom. */
 a.card:hover,a.wlink:hover{opacity:1}
@@ -381,3 +379,11 @@ a.card:hover .media{transform:scale(1.05)}
 .lv:hover{z-index:6 !important}
 .cchip img{opacity:.85;transition:opacity .3s}.cchip:hover img{opacity:1}
 @media (max-width:600px){.cchip img{height:56px !important}}
+
+/* About hero v2: Zoom on top, Meet below, a big ticking Jakarta clock fills the rest. */
+.abento{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) !important}
+.ab-zoom{grid-row:1 !important}
+.ab-meet{grid-row:2 !important}
+.ab-clock{justify-content:space-between !important;padding:clamp(14px,4cqw,24px) !important}
+.ab-clock #jkt{font-size:clamp(22px,7cqw,52px) !important;line-height:1}
+.ab-clock .mono{font-size:clamp(10px,2.6cqw,13px) !important}
