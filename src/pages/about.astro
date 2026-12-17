@@ -10,8 +10,10 @@ const h2 = "margin: 0; font-family: 'Instrument Serif', serif; font-style: norma
 // *word* turns white
 const rich = (s: string) => s.replace(/\*(.+?)\*/g, '<span style="color: #F5F5F5">$1</span>');
 const Chip = (c: { name: string; logo: string }) => c;
-const row1 = [...CLIENTS_ROW_1, ...CLIENTS_ROW_1].map(Chip);
-const row2 = [...CLIENTS_ROW_2, ...CLIENTS_ROW_2].map(Chip);
+// Each half of a moving row must be wider than the screen, so the few logos repeat.
+const fill = (r: { name: string; logo: string }[]) => { const half = Array.from({ length: 4 }, () => r).flat(); return [...half, ...half].map(Chip); };
+const row1 = fill(CLIENTS_ROW_1);
+const row2 = fill(CLIENTS_ROW_2);
 const year = 'font-size: 12px; color: #737373';
 ---
 <Layout title="About · Ghoniyyu Maulidi" active="about">
@@ -21,7 +23,7 @@ const year = 'font-size: 12px; color: #737373';
         <span class="line"><span>Hi, I'm Ghoniyyu,</span></span>
         <span class="line"><span style="animation-delay: .12s">a Product &amp; Brand Designer.</span></span>
       </h1>
-      <p class="reveal" style="margin: 32px 0 0; max-width: 720px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: #A3A3A3">For 9+ years I've shaped digital products across insurance, SaaS, OTT and marketplaces. I help brands and startups turn ideas into products and brands that are ready to launch.</p>
+      <p class="reveal" style="margin: 32px 0 0; max-width: 720px; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: #A3A3A3">My design journey started in 2015 with logo design, then focused on UI/UX and product design. Today, I also explore AI-powered product development. I've collaborated with clients across industries and always aim to deliver quality work, build trust, and make sure every client is happy with the results.</p>
     </div>
     <div class="abento">
       <div class="ab ab-portrait zoom mono">
@@ -31,7 +33,6 @@ const year = 'font-size: 12px; color: #737373';
         {ABOUT_MEDIA.meetVideo
           ? <video src={ABOUT_MEDIA.meetVideo} poster={ABOUT_MEDIA.meetPoster || undefined} autoplay muted loop playsinline style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
           : <span>Google Meet clip, MP4 loop, muted</span>}
-        <span class="meet-name"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>Ghoniyyu Maulidi</span>
         <span class="meet-rec"><i></i>Live</span>
       </div>
       <div class="ab ab-zoom zoom mono">
@@ -44,21 +45,21 @@ const year = 'font-size: 12px; color: #737373';
   <section style="padding: 80px clamp(20px, 4vw, 56px)">
     <div class="mono reveal" style="font-size: 12px; color: #A3A3A3; margin-bottom: 24px">Around the web</div>
     <div class="tgrid pgrid cnt">
-      {PLATFORMS.map((p) => (
-        <a href={p.url || '#'} target={p.url ? '_blank' : undefined} rel="noopener" class="tcard pc reveal" style={`--c1: ${p.c1}; --c2: ${p.c2}`}>
+      {PLATFORMS.map((p) => { const Card = p.url ? 'a' : 'div'; return (
+        <Card href={p.url || undefined} target={p.url ? '_blank' : undefined} rel={p.url ? 'noopener' : undefined} class="tcard pc reveal" style={`--c1: ${p.c1}; --c2: ${p.c2}`}>
           <span class="liq" aria-hidden="true"><i></i><i></i></span>
-          <div style="display: flex; align-items: center; gap: 12px"><div class="tmark mono">{p.short}</div><div class="tname" style="margin: 0">{p.name}</div></div>
+          <div style="display: flex; align-items: center; gap: 12px">{p.icon ? <img src={p.icon} alt="" width="40" height="40" style="width: 40px; height: 40px; flex: none" /> : <div class="tmark mono">{p.short}</div>}<div class="tname" style="margin: 0">{p.name}</div></div>
           <div style="font-size: 16px; line-height: 1.4; color: #f5f5f5; text-align: right"><span><span class="count" data-to={p.value}>{p.value}</span>{p.suffix}</span> {p.label}</div>
-        </a>
-      ))}
+        </Card>
+      ); })}
     </div>
   </section>
 
   <section style="padding: 80px 0">
     <div class="mono reveal" style="text-align: center; font-size: 12px; color: #A3A3A3; margin-bottom: 40px">{CLIENT_LABEL}</div>
     <div class="cmarq reveal">
-      <div class="crow2">{row1.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} style="height: 28px; width: auto" /> : c.name}</div>)}</div>
-      <div class="crow2 rev">{row2.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} style="height: 28px; width: auto" /> : c.name}</div>)}</div>
+      <div class="crow2">{row1.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" style="height: 72px; width: auto" /> : c.name}</div>)}</div>
+      <div class="crow2 rev">{row2.map((c) => <div class="cchip">{c.logo ? <img src={c.logo} alt={c.name} loading="lazy" style="height: 72px; width: auto" /> : c.name}</div>)}</div>
       <span class="medge l" aria-hidden="true"></span><span class="medge r" aria-hidden="true"></span>
     </div>
   </section>
@@ -73,8 +74,10 @@ const year = 'font-size: 12px; color: #737373';
       </div>
       <div class="collage reveal">
         {LOVE_PIECES.map((p) => (
-          <div class={`lv ${p.width < 25 && p.height < 20 ? 'lvs' : 'lvp'} mono`} style={`left: ${p.left}%; top: ${p.top}%; width: ${p.width}%; height: ${p.height}%; --r: ${p.r}deg${p.src ? '; border: 0; background: none' : ''}`}>
-            {p.src ? <img src={p.src} alt="" style="width: 100%; height: 100%; object-fit: contain" /> : p.label}
+          <div class={`lv ${p.cut ? 'lvc' : 'lvf'}`} title={p.label} style={`left: ${p.left}%; top: ${p.top}%; width: ${p.width}%; aspect-ratio: ${p.ratio}; --r: ${p.r}deg${p.z ? `; z-index: ${p.z}` : ''}`}>
+            {p.video
+              ? <video src={p.src} poster={p.poster} autoplay muted loop playsinline preload="none" aria-label={p.label}></video>
+              : <img src={p.src} alt={p.label} loading="lazy" decoding="async" />}
           </div>
         ))}
       </div>

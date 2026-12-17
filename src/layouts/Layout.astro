@@ -26,12 +26,15 @@ const links = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/og.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   </head>
   <body class={light ? 'light' : ''}>
+    <div id="pbar" aria-hidden="true"></div>
     <div id="top">
       <div class={`navwrap ${light ? 'thm-light' : 'thm-dark'}`}>
         <header class="nav">
@@ -64,6 +67,35 @@ const links = [
     </div>
 
     <script>
+      // Animated covers: swap the first frame for the animation only while it is on screen,
+      // and back to the still when it scrolls far away, so 30 GIFs never play at once.
+      const animIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const el = e.target as HTMLImageElement & { _still?: string; _on?: boolean };
+        const anim = el.dataset.anim!;
+        if (!el._still) el._still = el.getAttribute('src') || '';
+        if (e.isIntersecting) {
+          el._on = true;
+          const pre = new Image();
+          pre.onload = () => { if (el._on && el.src !== pre.src) el.src = anim; };
+          pre.src = anim;
+        } else if (el._on) {
+          el._on = false;
+          if (el.src !== el._still) el.src = el._still;
+        }
+      }), { rootMargin: '250px 0px' });
+      document.querySelectorAll<HTMLImageElement>('img[data-anim]').forEach((el) => animIO.observe(el));
+
+      // Thin progress bar when leaving for another page of the site.
+      const pbar = document.getElementById('pbar');
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a');
+        if (!a || !pbar || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+        const u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        pbar.classList.add('go');
+      });
+      addEventListener('pageshow', () => pbar?.classList.remove('go'));
+
       // Shared motion for every page:
       // reveal on scroll, numbers that count up, the back-to-top button,
       // the jump links in case studies, and the soft light inside hovered cards.

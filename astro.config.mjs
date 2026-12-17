@@ -22,4 +22,6 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   integrations,
+  // Pages start loading when a link is hovered, so opening a work feels instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });

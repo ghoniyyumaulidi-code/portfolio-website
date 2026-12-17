@@ -12,14 +12,14 @@ export const CATEGORIES = ['All', 'Branding', 'Website', 'Apps', 'Dashboard', 'A
 
 // Home: "Teams I've worked with". `logo` is a white SVG in /public/logos (leave empty to show the initials).
 // c1 and c2 are the brand colours used by the hover gradient (placeholders until the real hex codes arrive).
-export const TEAMS = [
-  { short: 'LU', name: 'Luws', role: 'Founder', year: '2026', logo: '/logos/luws.svg', c1: '#00963A', c2: '#73C594' },
-  { short: 'OD', name: 'Onigiri Design Studio', role: 'Senior Design Manager', year: '2024', logo: '/logos/onigiri.svg', c1: '#185656', c2: '#80A2A2' },
+export const TEAMS: { short: string; name: string; role: string; year: string; logo: string; c1: string; c2: string; c3?: string }[] = [
   { short: 'LL', name: 'Lippo Life', role: 'UI/UX Manager', year: '2022', logo: '/logos/lippolife.svg', c1: '#C81A21', c2: '#E18185' },
+  { short: 'LU', name: 'Luws', role: 'Founder', year: '2026', logo: '/logos/luws.svg', c1: '#00963A', c2: '#73C594' },
+  { short: 'OD', name: 'Onigiri Design Studio', role: 'Senior Design Manager', year: '2024', logo: '/logos/onigiri.svg', c1: '#185656', c2: '#0A2227' },
   { short: 'KS', name: 'Kitani Studio', role: 'Co-Founder & Design Consultant', year: '2020', logo: '/logos/kitani.svg', c1: '#13CB73', c2: '#8B6FFF' },
-  { short: 'M', name: 'Mola', role: 'Section Head UX Designer', year: '2018', logo: '/logos/mola.svg', c1: '#084679', c2: '#7799B5' },
-  { short: 'Mo', name: 'Moselo', role: 'UI/UX Designer', year: '2017', logo: '/logos/moselo.svg', c1: '#7A3C9F', c2: '#B694CA' },
-  { short: 'Ol', name: 'Olride', role: 'Digital Designer', year: '2016', logo: '/logos/olride.svg', c1: '#FD7612', c2: '#FDB47D' },
+  { short: 'M', name: 'Mola', role: 'Section Head UX Designer', year: '2018', logo: '/logos/mola.svg', c1: '#084679', c2: '#33B288' },
+  { short: 'Mo', name: 'Moselo', role: 'UI/UX Designer', year: '2017', logo: '/logos/moselo.svg', c1: '#7A3C9F', c2: '#09B293', c3: '#ED292B' },
+  { short: 'Ol', name: 'Olride', role: 'Digital Designer', year: '2016', logo: '/logos/olride.svg', c1: '#FD7612', c2: '#F6B618' },
   { short: 'Fb', name: 'Flipbox', role: 'Graphic Designer Intern', year: '2015', logo: '/logos/flipbox.svg', c1: '#2243CE', c2: '#8598E4' },
 ];
 
@@ -33,46 +33,56 @@ export const HOW_I_WORK = [
 
 // About: "Around the web". `value` counts up from 0; `suffix` sits right after it.
 export const PLATFORMS = [
-  { short: 'Db', name: 'Dribbble', value: 12, suffix: 'K', label: 'followers', url: 'https://dribbble.com/ghoniyyumaulidi', c1: '#EA4C89', c2: '#F7A1C4' },
-  { short: 'U8', name: 'UI8', value: 20, suffix: '+', label: 'products published', url: '', c1: '#7C5CFF', c2: '#4D9BFF' }, // TODO: UI8 profile link
-  { short: 'Up', name: 'Upwork', value: 14, suffix: '', label: 'jobs completed', url: UPWORK, c1: '#14A800', c2: '#9BE15D' },
-  { short: 'Me', name: 'Medium', value: 2, suffix: '', label: 'topics written', url: 'https://medium.com/@ghoniyyumaulidi', c1: '#FFFFFF', c2: '#6B6B6B' },
-  { short: 'Be', name: 'Behance', value: 1, suffix: '', label: 'badge earned', url: '', c1: '#1769FF', c2: '#7FB2FF' }, // TODO: Behance profile link
-  { short: 'LU', name: 'Luws', value: 3, suffix: '', label: 'products launched', url: 'https://luws.site', c1: '#00963A', c2: '#73C594' },
+  { short: 'Db', icon: '/social/dribbble.png', name: 'Dribbble', value: 12, suffix: 'K', label: 'followers', url: 'https://dribbble.com/ghoniyyumaulidi', c1: '#EA4C89', c2: '#F7A1C4' },
+  { short: 'U8', icon: '/social/ui8.png', name: 'UI8', value: 20, suffix: '+', label: 'products published', url: '', c1: '#7C5CFF', c2: '#4D9BFF' }, // TODO: UI8 profile link
+  { short: 'Up', icon: '/social/upwork.png', name: 'Upwork', value: 14, suffix: '', label: 'jobs completed', url: UPWORK, c1: '#14A800', c2: '#9BE15D' },
+  { short: 'Me', icon: '/social/medium.png', name: 'Medium', value: 2, suffix: '', label: 'topics written', url: 'https://medium.com/@ghoniyyumaulidi', c1: '#FFFFFF', c2: '#6B6B6B' },
+  { short: 'Be', icon: '/social/behance.png', name: 'Behance', value: 1, suffix: '', label: 'badge earned', url: 'https://www.behance.net/ghoniyyu', c1: '#1769FF', c2: '#7FB2FF' },
+  { short: 'Cl', icon: '/social/claude.png', name: 'Claude', value: 3, suffix: '', label: 'products built with AI', url: '', c1: '#D97757', c2: '#F0B49A' },
 ];
 
 // About: the two moving rows of client brands. Add `logo` (white SVG in /public/logos) to show a logo instead of the name.
 export const CLIENT_LABEL = '50+ projects delivered';
-export const CLIENTS_ROW_1 = Array.from({ length: 8 }, (_, i) => ({ name: `[Client brand ${i + 1}]`, logo: '' }));
-export const CLIENTS_ROW_2 = Array.from({ length: 8 }, (_, i) => ({ name: `[Client brand ${i + 9}]`, logo: '' }));
+const CLIENTS = [
+  ['Japfa', '/clients/frame-26.png'], ['Paywatch', '/clients/frame-27.png'], ['Guide', '/clients/frame-28-1.png'], ['The Edits', '/clients/frame-28.png'],
+  ['Four Star by Trans Hotel', '/clients/frame-29.png'], ['Pertamina', '/clients/frame-30.png'], ['Seen', '/clients/frame-31-1.png'], ['Mushmore', '/clients/frame-31.png'],
+].map(([name, logo]) => ({ name, logo }));
+export const CLIENTS_ROW_1 = CLIENTS.slice(0, 4);
+export const CLIENTS_ROW_2 = CLIENTS.slice(4);
 
 // About: Things I Love. Words wrapped in *stars* show in white.
 export const LOVE_TEXT = [
-  '[What you do after work. One or two sentences, with the *key words in white*, e.g. a sport, a creative habit, a show you love.]',
-  '[A second line: a ride, a place, a favourite colour.]',
-  '[A third line: something people would not guess about you.]',
+  "I'm currently enjoying the remote design lifestyle, which gives me more time for *cooking*, *parenting*, and everyday moments at home. Lately, I've been spending a lot of time exploring *Claude* and its tools, experimenting with AI, and discovering new things I can create with it. Meeting *friends* from time to time is also a nice way to recharge.",
+  "I've been playing *Dota* since 2006, mostly as an Offlaner, with *Pudge* as my favorite pick. On mobile, *Pokémon* is my go-to game, especially PvP battles and experimenting with IV/EV builds. *Togekiss* is my favorite Pokémon.",
+  "As a longtime *Chelsea* fan, I still enjoy rewatching matches from the 2010–2012 era, especially their first Champions League win and the days of *Eden Hazard*. I'm not naturally sporty, but recently started going to the *gym* and learning *tennis*. And at 31, I've finally decided to start watching *One Piece* from episode one.",
 ];
 // Collage pieces: PNG cut-outs in /public/love. left/top/width/height are % of the collage box, r is rotation.
-export const LOVE_PIECES = [
-  { label: 'Portrait photo', src: '', left: 34, top: 4, width: 30, height: 44, r: -2 },
-  { label: 'Old photo, PNG', src: '', left: 76, top: 6, width: 28, height: 28, r: 3 },
-  { label: 'App icon', src: '', left: 4, top: 22, width: 20, height: 15, r: -8 },
-  { label: 'Sticker cut-out, PNG', src: '', left: -8, top: 42, width: 34, height: 30, r: -4 },
-  { label: 'Object photo', src: '', left: 36, top: 46, width: 28, height: 22, r: 6 },
-  { label: 'Hobby photo', src: '', left: 66, top: 40, width: 28, height: 30, r: -3 },
-  { label: 'Desk setup photo', src: '', left: 2, top: 70, width: 36, height: 30, r: -6 },
-  { label: 'Ride photo', src: '', left: 40, top: 70, width: 22, height: 26, r: 4 },
-  { label: 'Gym photo', src: '', left: 63, top: 72, width: 24, height: 24, r: -2 },
-  { label: 'Icon', src: '', left: 86, top: 36, width: 12, height: 11, r: 8 },
+// left/top/width are % of the collage box; height follows the file's own ratio. r is rotation.
+// cut: transparent cut-out (no frame). video: looping clip with a still poster.
+export const LOVE_PIECES: { label: string; src: string; poster?: string; ratio: number; left: number; top: number; width: number; r: number; cut?: boolean; video?: boolean; z?: number }[] = [
+  { label: 'Cooking with my kid', src: '/love/grill.mp4', poster: '/love/grill.jpg', video: true, ratio: 480 / 854, left: 35, top: 1, width: 25, r: -2 },
+  { label: 'Friends', src: '/love/friends.webp', ratio: 3 / 4, left: 66, top: 5, width: 26, r: 3 },
+  { label: 'Chelsea FC', src: '/love/chelsea.webp', ratio: 1, left: 8, top: 4, width: 19, r: -8, cut: true },
+  { label: 'Togekiss', src: '/love/togekiss.webp', ratio: 600 / 483, left: 0, top: 25, width: 31, r: 4, cut: true },
+  { label: 'Pudge, Dota 2', src: '/love/pudge.mp4', poster: '/love/pudge.jpg', video: true, ratio: 480 / 890, left: 9, top: 47, width: 22, r: -4 },
+  { label: 'Dota', src: '/love/dota.webp', ratio: 1, left: 25, top: 43, width: 12, r: 8, cut: true, z: 3 },
+  { label: 'Home cooking', src: '/love/cooking.webp', ratio: 4 / 5, left: 36, top: 45, width: 22, r: 5 },
+  { label: 'Tennis', src: '/love/tennis.webp', ratio: 3 / 4, left: 63, top: 38, width: 24, r: -3 },
+  { label: 'Claude', src: '/love/claude.webp', ratio: 1, left: 88, top: 31, width: 11, r: 10, cut: true, z: 3 },
+  { label: 'One Piece', src: '/love/onepiece.webp', ratio: 520 / 715, left: 40, top: 71, width: 20, r: -5, cut: true },
+  { label: 'Eden Hazard', src: '/love/hazard.webp', ratio: 620 / 696, left: 64, top: 67, width: 27, r: 3, cut: true },
+  { label: 'Figma', src: '/love/figma.svg', ratio: 2 / 3, left: 30, top: 80, width: 7, r: -10, cut: true, z: 3 },
 ];
 
 // About: Kind Words. Paste real reviews only.
-export const TESTIMONIALS = Array.from({ length: 6 }, (_, i) => ({
-  quote: `[Real client review ${i + 1}. Paste the full text from Upwork or Dribbble; long reviews are fine, the card grows with them.]`,
-  name: '[Client Name]',
-  role: '[Role, Company] · Upwork',
-  photo: '',
-}));
+export const TESTIMONIALS = [
+  { quote: "Working with Ghony was great from start to finish. He delivered exceptional quality within the agreed timeline, knew when to follow instructions precisely and when to push back with better solutions, and communicated proactively throughout. I'd hire him again right away. Highly recommended!", name: 'Alan Mac', role: 'Branding Asset Production · Upwork', photo: '/about/t-alan.webp' },
+  { quote: "Thank you so much for your support and excellent work on this project. It's been a pleasure collaborating with you.", name: 'Steven Penafort', role: 'Director, First Ambulance', photo: '/about/t-steven.webp' },
+  { quote: "It's my pleasure to recommend Kitani Studio. Out of several competing entries for our company website, they stood out not only by winning the contest, but by submitting two outstanding concepts that showed creativity, strategic thinking, and a deep understanding of user experience and branding.", name: 'Wassim Sami', role: 'Chairman & CEO, Farhoud Ventures', photo: '' },
+  { quote: "I had a wonderful time working with Ghoni and Endra on mocking up my website. From defining the concept and setting the direction to our weekly fine-tuning, it never felt like working with an agency. A perfect go-to for solo founders and budding startup teams.", name: 'Neil Cheong', role: 'COO, Guide', photo: '/about/t-neil.webp' },
+  { quote: "I really enjoy working with Muhamad. His design skills are top notch, and he is great about communicating progress and delivering on time. I would highly recommend working with him.", name: 'John Oerter', role: 'CTO, Experience Dance', photo: '/about/t-john.webp' },
+  { quote: "Ghoni was a pleasure to work with. He is responsive and accountable throughout the project, and has the skillsets to back it up. I'm very happy with his work, and will 100% engage him for future projects.", name: 'Georgina Pang', role: 'CEO, Glyde Studio', photo: '/about/t-georgina.webp' },
+];
 
 // About: Where I've Been
 export const EXPERIENCE = [
@@ -96,4 +106,4 @@ export const RECOGNITION = [
 ];
 
 // About hero media: put files in /public/about and fill the names in.
-export const ABOUT_MEDIA = { portrait: '', meetVideo: '', meetPoster: '', zoom: '' };
+export const ABOUT_MEDIA = { portrait: '/about/portrait.webp', meetVideo: '/about/meet.mp4', meetPoster: '/about/meet.jpg', zoom: '/about/zoom.webp' };

@@ -1,11 +1,12 @@
 ---
 import type { Media } from '../lib/types';
+import Pic from './Pic.astro';
 interface Props { media?: Media; ratio?: number | string; contain?: boolean; class?: string; style?: string; tint?: string }
 const { media, ratio, contain = false, class: cls = '', style = '', tint = '#D4D4D4' } = Astro.props;
 const r = ratio ?? media?.ratio ?? 16 / 10;
 ---
-<div class={`media ${contain ? 'contain' : ''} ${cls}`} style={`aspect-ratio: ${r}; background: ${media?.url ? '#141414' : tint}; isolation: isolate; ${style}`}>
+<div class={`media ${media?.url ? 'sk' : ''} ${contain ? 'contain' : ''} ${cls}`} style={`aspect-ratio: ${r}; background: ${media?.url ? '#141414' : tint}; isolation: isolate; ${style}`}>
   {media?.url
-    ? <img src={media.url} alt={media.alt ?? ''} loading="lazy" decoding="async" />
+    ? <Pic src={media.url} still={media.still} anim={media.anim} alt={media.alt ?? ''} />
     : <div class="ph mono">{media?.placeholder ?? 'Image'}</div>}
 </div>

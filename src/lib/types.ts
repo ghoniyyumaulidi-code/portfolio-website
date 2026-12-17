@@ -4,6 +4,11 @@ export type Media = {
   placeholder?: string;
   ratio?: number;
   alt?: string;
+  /** Animated GIF covers: `url` is a light animated WebP, `still` its first frame (JPG). */
+  anim?: boolean;
+  still?: string;
+  /** Small first-frame JPG for tiny previews (hero trail). */
+  thumb?: string;
 };
 
 export type Block =
@@ -47,7 +52,8 @@ export type Work = {
 };
 
 /** One image or video. Its own ratio is kept; it is fitted inside its area. */
-export type Asset = { kind: 'image' | 'video'; url: string; poster?: string; alt?: string };
+export type Asset = {
+  still?: string; kind: 'image' | 'video'; url: string; poster?: string; alt?: string };
 
 /**
  * single: one item centred in a screen-tall area

@@ -1,0 +1,12 @@
+---
+// One image that loads gently: a shimmer until it arrives, then a fade in.
+// Animated covers show their first frame right away; the animation is fetched
+// only when the image is on screen (see the script in Layout.astro).
+interface Props { src?: string; still?: string; anim?: boolean; alt?: string; eager?: boolean; style?: string; class?: string }
+const { src, still, anim = false, alt = '', eager = false, style = '', class: cls = '' } = Astro.props;
+const first = anim && still ? still : src;
+---
+<img class={`pic ${cls}`} src={first} data-anim={anim && still ? src : undefined} alt={alt}
+  loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} style={style}
+  onload="this.classList.add('ld');this.parentNode&&this.parentNode.classList.add('ld')"
+  onerror="this.classList.add('ld');this.parentNode&&this.parentNode.classList.add('ld')" />

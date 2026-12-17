@@ -3,6 +3,7 @@
 // ratio and are fitted inside their area (never cropped, never wider than the area).
 import type { Asset, GalleryRow } from '../lib/types';
 interface Props { rows: GalleryRow[] }
+import Pic from './Pic.astro';
 const { rows } = Astro.props;
 const need = (l: GalleryRow['layout']) => (l === 'single' ? 1 : 2);
 const slots = (r: GalleryRow): (Asset | undefined)[] => Array.from({ length: need(r.layout) }, (_, i) => r.items[i]);
@@ -11,11 +12,11 @@ const slots = (r: GalleryRow): (Asset | undefined)[] => Array.from({ length: nee
   {rows.map((r) => (
     <figure class={`grow-row gr-${r.layout}`}>
       {slots(r).map((a) => (
-        <div class="gcell grow">
+        <div class={`gcell grow ${a?.url ? 'sk' : ''}`}>
           {a?.kind === 'video'
             ? <video src={a.url} poster={a.poster} autoplay muted loop playsinline preload="metadata" aria-label={a.alt}></video>
             : a?.url
-              ? <img src={a.url} alt={a.alt ?? ''} loading="lazy" decoding="async" />
+              ? <Pic src={a.url} still={a.still} anim={!!a.still} alt={a.alt ?? ''} />
               : <div class="gph mono">Image or video</div>}
         </div>
       ))}

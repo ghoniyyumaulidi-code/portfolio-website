@@ -37,7 +37,7 @@ const tints = ['#D4D4D4', '#BDBDBD', '#D4D4D4', '#E5E5E5'];
       const show = f === 'All' || c.dataset.cat === f;
       c.style.display = show ? '' : 'none';
       c.classList.remove('p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'q');
-      if (show) { c.classList.add(f === 'All' ? 'p' + ((n % 8) + 1) : 'q'); c.classList.add('in'); n++; }
+      if (show) { c.classList.add(f === 'All' ? 'p' + ((n % 8) + 1) : 'q'); c.classList.add('in'); c.classList.remove('fade'); void c.offsetWidth; c.style.animationDelay = Math.min(n, 8) * 40 + 'ms'; c.classList.add('fade'); n++; }
     });
   }));
 </script>

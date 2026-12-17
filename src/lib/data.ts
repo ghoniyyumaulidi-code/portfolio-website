@@ -12,19 +12,28 @@ const client = projectId
 const builder = client ? imageUrlBuilder(client) : null;
 
 // Images are served as WebP/AVIF automatically (auto=format), sized for the screen.
+// GIFs are heavy (often 15-20 MB), so they are served as an animated WebP at a modest size
+// (Sanity keeps the animation), plus a first-frame JPG that shows instantly while it loads.
 function img(source: any, width = 2000): Media | undefined {
   if (!source?.asset || !builder) return undefined;
+  const b = builder.image(source);
+  const natural = source.asset?.metadata?.dimensions?.width ?? width;
+  const anim = source.asset?.mimeType === 'image/gif';
+  const w = anim ? Math.min(width, natural, 960) : width;
   return {
-    url: builder.image(source).width(width).auto('format').quality(85).url(),
+    url: anim ? b.width(w).format('webp').quality(70).url() : b.width(w).auto('format').quality(82).url(),
+    still: anim ? b.width(w).format('jpg').quality(78).url() : undefined,
+    thumb: b.width(320).format('jpg').quality(70).url(),
+    anim,
     ratio: source.asset?.metadata?.dimensions?.aspectRatio,
     alt: source.alt,
   };
 }
 
-const imageFields = `{..., asset->{_id, url, metadata{dimensions}}}`;
+const imageFields = `{..., asset->{_id, url, mimeType, metadata{dimensions}}}`;
 const bodyQuery = `[]{
   ...,
-  _type == "image" => {..., asset->{_id, url, metadata{dimensions}}},
+  _type == "image" => {..., asset->{_id, url, mimeType, metadata{dimensions}}},
   _type == "imagePair" => {..., left${imageFields}, right${imageFields}},
   _type == "video" => {..., "url": file.asset->url, poster${imageFields}}
 }`;
@@ -42,8 +51,8 @@ function mapBody(body: any[] = []): Block[] {
 function asset(x: any): Asset | undefined {
   if (!x) return undefined;
   const pic = img(x.image, 2400);
-  if (x.video) return { kind: 'video', url: x.video, poster: pic?.url, alt: x.alt };
-  if (pic) return { kind: 'image', url: pic.url!, alt: x.alt ?? pic.alt };
+  if (x.video) return { kind: 'video', url: x.video, poster: pic?.still ?? pic?.url, alt: x.alt };
+  if (pic) return { kind: 'image', url: pic.url!, still: pic.still, alt: x.alt ?? pic.alt };
   return undefined;
 }
 
